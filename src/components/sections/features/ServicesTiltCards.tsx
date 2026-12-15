@@ -41,7 +41,7 @@ export default function ServicesTiltCards({
     {
       title: "BRANDING & VISUAL IDENTITY",
       description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
-      imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg?_wi=1",
       href: "#contact"
     },
     {
@@ -53,13 +53,13 @@ export default function ServicesTiltCards({
     {
       title: "COMMERCIAL & BRAND FILMS",
       description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
-      imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg?_wi=1",
       href: "#contact"
     },
     {
       title: "CREATIVE & SHORT-FORM",
       description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
-      imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg?_wi=1",
       href: "#contact"
     }
   ];

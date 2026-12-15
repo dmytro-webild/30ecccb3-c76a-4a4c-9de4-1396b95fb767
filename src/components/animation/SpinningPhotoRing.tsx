@@ -56,7 +56,7 @@ const DEFAULT_ITEMS: RingItem[] = [
   {
     title: "CAMPAIGN DIRECTION",
     category: "STRATEGIC PUBLICITY",
-    imageSrc: "https://images.pexels.com/photos/39219673/pexels-photo-39219673.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-desk-luxurious-loft-apartment-with-modern-minimalist-design_482257-126418.jpg",
   },
 ];
 

@@ -35,22 +35,22 @@ const defaultTestimonials: TestimonialItem[] = [
     quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
     name: "Siddharth Malhotra",
     role: "Producer, Horizon Films",
-    imageSrc: "photo://film producer man portrait professional studio",
-    imageAlt: "Film producer portrait",
+    imageSrc: "https://img.b2bpic.net/free-photo/photography-enthusiast-posing-photo-shooting-while-standing-production-studio-equipped-with-softboxes-spotlights-producer-standing-beside-professional-photo-equipment-with-arms-crossed_482257-47202.jpg",
+    imageAlt: "Photography enthusiast posing for photo shooting while standing in production studio equipped with softboxes and spotlig",
   },
   {
     quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
     name: "Aria Vance",
     role: "CMO, Velo Global",
-    imageSrc: "photo://corporate woman executive portrait studio",
-    imageAlt: "Marketing Director portrait",
+    imageSrc: "https://img.b2bpic.net/free-photo/successful-employee-with-white-shirt-black-suit_1139-296.jpg",
+    imageAlt: "Successful employee with white shirt and black suit",
   },
   {
     quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
     name: "Karan Johar",
     role: "Managing Director, Studio X",
-    imageSrc: "photo://studio director executive portrait",
-    imageAlt: "Studio Director portrait",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-black-suit-smiles-sitting-chair_23-2148401485.jpg",
+    imageAlt: "Man in black suit smiles and sitting on chair",
   },
 ];
 

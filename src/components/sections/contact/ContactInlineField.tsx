@@ -37,8 +37,8 @@ export default function ContactInlineField({
   successText = "Thank you! Our creative team will be in touch shortly.",
   sendingText = "Sending brief...",
   sendErrorText = "Unable to send brief. Please try again.",
-  imageSrc = "https://images.pexels.com/photos/13865606/pexels-photo-13865606.jpeg?auto=compress&w=1200",
-  imageAlt = "Mad Parrot studio workspace",
+  imageSrc = "https://img.b2bpic.net/free-photo/chroma-key-pc-display-brick-wall-loft-room_482257-118699.jpg",
+  imageAlt = "Chroma key PC display in brick wall loft room",
   ariaLabel,
   className = "",
 }: ContactInlineFieldProps) {

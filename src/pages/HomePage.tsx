@@ -1,4 +1,5 @@
 import FacetGlowBackdrop from "@/components/kit/FacetGlowBackdrop";
+import MadParrotLogoBanner from "@/components/sections/hero/MadParrotLogoBanner";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
@@ -12,7 +13,11 @@ export default function HomePage() {
     <>
       <FacetGlowBackdrop />
 
-      <NameWipeLoader name="MAD PARROT" />
+      <NameWipeLoader />
+
+      <div id="banner" data-webild-section="MadParrotLogoBanner" data-webild-section-id="MadParrotLogoBanner-1" data-section="banner">
+        <MadParrotLogoBanner tagline="OFFICIAL BRAND STUDIO" />
+      </div>
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift

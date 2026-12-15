@@ -82,8 +82,8 @@ export default function HeroDrift({
     <section
       ref={sectionRef}
       id="home"
-      aria-label={title}
-      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
+      aria-label={title || "01 Creative Studio"}
+      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(2.5rem,4vw,4rem)] text-foreground", className)}
     >
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {subtitle && (

@@ -33,8 +33,8 @@ const defaultServices: ServiceItem[] = [
     title: "BRANDING & VISUAL IDENTITY",
     description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
     deliverables: ["BRAND POSITIONING", "VISUAL SYSTEMS", "CUSTOM TYPOGRAPHY", "BRAND GUIDELINES"],
-    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
-    imageAlt: "High angle measuring tools on desk",
+    imageSrc: "https://img.b2bpic.net/free-photo/blue-print-with-yellow-repair-kit_23-2148393176.jpg",
+    imageAlt: "Blue print with yellow repair kit",
     href: "#contact",
   },
   {
@@ -49,16 +49,16 @@ const defaultServices: ServiceItem[] = [
     title: "COMMERCIAL & BRAND FILMS",
     description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
     deliverables: ["COMMERCIAL PRODUCTION", "NARRATIVE DIRECTION", "POST-PRODUCTION", "COLOR GRADING"],
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg",
-    imageAlt: "Woman placing a bowl of food for the movie team",
+    imageSrc: "https://img.b2bpic.net/free-photo/blogger_23-2148349549.jpg",
+    imageAlt: "Blogger",
     href: "#contact",
   },
   {
     title: "CREATIVE & SHORT-FORM",
     description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
     deliverables: ["SHORT-FORM REELS", "SOCIAL ACTIVATIONS", "CREATIVE DIRECTION", "MOTION GRAPHICS"],
-    imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg",
-    imageAlt: "Freelancer asian woman video creator works on a movie project",
+    imageSrc: "https://img.b2bpic.net/free-photo/professional-industrial-designer-working-with-cad-software-dual-monitors_482257-124399.jpg",
+    imageAlt: "Professional industrial designer working with CAD software on dual monitors",
     href: "#contact",
   },
   {
@@ -103,7 +103,7 @@ export default function ServicesTiltCards({
   const serviceList = items.length > 0 ? items : defaultServices;
 
   const glassItems: LiquidGlassItem[] = serviceList.map((s) => ({
-    image: s.imageSrc || "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
+    image: s.imageSrc || "https://img.b2bpic.net/free-photo/art-concept-with-smartphone-template_23-2148023743.jpg",
     title: s.title,
     subtitle: s.description,
     alt: s.imageAlt || s.title,

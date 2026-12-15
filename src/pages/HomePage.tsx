@@ -60,21 +60,21 @@ export default function HomePage() {
             {
               title: "Branding & Visual Identity",
               description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-web-designer-taking-notes-office_23-2149749859.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-web-designer-taking-notes-office_23-2149749859.jpg?_wi=2",
               imageAlt: "Branding and design process",
               href: "#contact"
             },
             {
               title: "Publicity & Film PR",
               description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-office-space-with-futuristic-decor-furniture_23-2151797686.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-office-space-with-futuristic-decor-furniture_23-2151797686.jpg?_wi=2",
               imageAlt: "Film PR and media production",
               href: "#contact"
             },
             {
               title: "Social Media & Growth",
               description: "Viral content creation, creator partnerships, data-driven audience activation, and high-converting ad creative.",
-              imageSrc: "https://img.b2bpic.net/free-photo/futuristic-kitchen-interior-design_23-2151821338.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/futuristic-kitchen-interior-design_23-2151821338.jpg?_wi=2",
               imageAlt: "Social media creative studio",
               href: "#contact"
             }
@@ -131,28 +131,28 @@ export default function HomePage() {
               quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
               name: "Siddharth Malhotra",
               role: "Producer, Horizon Films",
-              imageSrc: "https://img.b2bpic.net/free-photo/spotlight-portrait-golden-hour_23-2151915108.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/spotlight-portrait-golden-hour_23-2151915108.jpg?_wi=2",
               imageAlt: "Film producer portrait"
             },
             {
               quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
               name: "Aria Vance",
               role: "CMO, Velo Global",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-attractive-young-woman-isolated_273609-36080.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-attractive-young-woman-isolated_273609-36080.jpg?_wi=2",
               imageAlt: "Marketing Director portrait"
             },
             {
               quote: "From social media activation to press publicity, Mad Parrot turned our launch into a nationwide trending event.",
               name: "Karan Johar",
               role: "Managing Director, Studio X",
-              imageSrc: "https://img.b2bpic.net/free-photo/asianindian-business-man-handsome-man-using-smart-phone-yellow-wall_231208-2664.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/asianindian-business-man-handsome-man-using-smart-phone-yellow-wall_231208-2664.jpg?_wi=2",
               imageAlt: "Studio Director portrait"
             },
             {
               quote: "Incredible speed, stunning visual identity, and flawless publicity management. Mad Parrot is top tier.",
               name: "Maya Sterling",
               role: "Founder, Apex Creative",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-african-american-man-wearing-sunglasses_23-2148932874.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-african-american-man-wearing-sunglasses_23-2148932874.jpg?_wi=2",
               imageAlt: "Creative Founder portrait"
             }
           ]}

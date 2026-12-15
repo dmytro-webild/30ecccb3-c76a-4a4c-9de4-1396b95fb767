@@ -22,7 +22,7 @@ type MetricsLiveReadoutProps = {
 };
 
 const defaultMetrics: MetricItem[] = [
-  { value: "250+", label: "360° CAMPAIGNS DELIVERED" },
+  { value: "100+", label: "360° CAMPAIGNS DELIVERED" },
   { value: "3.5x", label: "AVERAGE BRAND LIFT" },
   { value: "60+", label: "FILM PR ROLLOUTS" },
   { value: "99.4%", label: "CLIENT RETENTION" },

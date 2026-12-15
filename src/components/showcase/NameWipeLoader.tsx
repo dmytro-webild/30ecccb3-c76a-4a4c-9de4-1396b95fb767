@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { MadParrotLogo } from "@/components/kit/MadParrotSvg";
+import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
 
 gsap.registerPlugin(CustomEase);
 
@@ -55,8 +55,11 @@ const NameWipeLoader = ({ onComplete, className }: NameWipeLoaderProps) => {
       <div data-cover className="absolute inset-0 bg-[#DB95D2]" />
       <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#DB95D2] px-6 text-white">
         <div className="overflow-hidden p-4">
-          <div data-logo className="flex items-center justify-center text-center">
-            <MadParrotLogo fill="white" className="h-[clamp(3.5rem,12vw,9.5rem)] w-auto text-white drop-shadow-lg" />
+          <div data-logo className="flex items-center justify-center gap-3 text-center">
+            <MadParrotIcon className="h-10 w-10 text-white" />
+            <span className="font-sans text-3xl font-bold tracking-widest text-white md:text-5xl">
+              MAD PARROT
+            </span>
           </div>
         </div>
       </div>

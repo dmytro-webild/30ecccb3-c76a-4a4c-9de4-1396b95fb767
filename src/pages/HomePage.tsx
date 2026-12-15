@@ -1,11 +1,9 @@
 import FacetGlowBackdrop from "@/components/kit/FacetGlowBackdrop";
-import MadParrotLogoBanner from "@/components/sections/hero/MadParrotLogoBanner";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
-import GlobalPresenceGlobe from "@/components/sections/globe/GlobalPresenceGlobe";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
 import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 
@@ -15,10 +13,6 @@ export default function HomePage() {
       <FacetGlowBackdrop />
 
       <NameWipeLoader />
-
-      <div id="banner" data-webild-section="MadParrotLogoBanner" data-webild-section-id="MadParrotLogoBanner-1" data-section="banner">
-        <MadParrotLogoBanner tagline="OFFICIAL BRAND STUDIO" />
-      </div>
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
@@ -117,14 +111,6 @@ export default function HomePage() {
               label: "CLIENT RETENTION"
             }
           ]}
-        />
-      </div>
-
-      <div id="globe" data-webild-section="GlobalPresenceGlobe" data-webild-section-id="GlobalPresenceGlobe-1" data-section="globe">
-        <GlobalPresenceGlobe
-          tag="GLOBAL PRESENCE"
-          title="HEADQUARTERS & EXTENDED TEAMS"
-          description="Mad Parrot is headquartered in Manchester with specialized extended teams in Paris, Lahore, and New York — powering global film PR and creative campaigns."
         />
       </div>
 

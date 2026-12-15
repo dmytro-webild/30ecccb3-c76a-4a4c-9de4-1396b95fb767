@@ -51,7 +51,7 @@ export default function StatementStarPassage({
             {label && (
               <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground lg:col-span-4 lg:pt-2">
                 <MadParrotIcon className="size-4 text-foreground shrink-0" />
-                <span>[ 02 / {label} ]</span>
+                <span>02 / {label}</span>
               </div>
             )}
             <div className="flex flex-col gap-6 lg:col-span-8">

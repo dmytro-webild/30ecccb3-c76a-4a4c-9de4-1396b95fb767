@@ -275,7 +275,7 @@ export default function ServicesTiltCards({
             className="mb-[20px] flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-[14px] py-[6px] text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground"
           >
             <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-            <span>[ 03 / {tag} ]</span>
+            <span>03 / {tag}</span>
           </motion.div>
         )}
         <MakroTitle text={title} className="max-w-[20ch] text-[length:var(--text-h1)] leading-[1.1] uppercase font-light" />

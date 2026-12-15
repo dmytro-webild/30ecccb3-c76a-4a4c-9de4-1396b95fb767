@@ -50,7 +50,7 @@ export default function ContactInlineField({
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
               <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-              <span>[ 07 / {subtitle} ]</span>
+              <span>07 / {subtitle}</span>
             </div>
             <MakroTitle text={title} className="text-[length:var(--text-h1)] leading-[1.05] uppercase tracking-[-0.03em] font-light max-w-[12ch]" />
             {description && (

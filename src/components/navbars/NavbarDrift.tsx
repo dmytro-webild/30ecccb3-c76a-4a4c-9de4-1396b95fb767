@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
-import { MadParrotLogo } from "@/components/kit/MadParrotSvg";
+import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
 
 type NavItem = { name: string; href: string };
 
@@ -43,7 +43,8 @@ export default function NavbarDrift({
               <img src={logoSrc} alt={brand} className="h-5 w-auto object-contain" />
             ) : (
               <div className="flex items-center gap-2">
-                <MadParrotLogo className="h-4.5 w-auto text-foreground" />
+                <MadParrotIcon className="h-5 w-5 text-primary" />
+                <span className="font-mono tracking-wider">{brand}</span>
               </div>
             )}
           </a>

@@ -15,7 +15,7 @@ export default function Layout() {
             },
             {
               name: "About",
-              href: "#stars"
+              href: "#model"
             },
             {
               name: "Services",

@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import NudgeFrame from "@/components/kit/NudgeFrame";
-import NudgeHeader from "@/components/kit/NudgeHeader";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import Media from "@/components/kit/Media";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type AboutParticleShapeProps = {
   tag?: string;
@@ -17,131 +19,81 @@ type AboutParticleShapeProps = {
   className?: string;
 };
 
-const BLOCKS = [
-  "bg-secondary text-secondary-foreground",
-  "bg-card text-foreground border border-border",
-  "bg-muted text-foreground",
-  "bg-secondary text-secondary-foreground",
-];
-
-const Glyph = ({ index }: { index: number }) => {
-  const kind = index % 4;
-  if (kind === 0)
-    return (
-      <svg viewBox="0 0 40 40" aria-hidden="true" className="size-[58%] fill-current">
-        <rect x="16" y="2" width="8" height="8" />
-        <rect x="16" y="30" width="8" height="8" />
-        <rect x="2" y="16" width="8" height="8" />
-        <rect x="30" y="16" width="8" height="8" />
-      </svg>
-    );
-  if (kind === 1)
-    return (
-      <svg viewBox="0 0 40 40" aria-hidden="true" className="size-[62%] fill-current">
-        <circle cx="20" cy="20" r="8" />
-      </svg>
-    );
-  if (kind === 2)
-    return (
-      <svg viewBox="0 0 40 40" aria-hidden="true" className="size-[62%] fill-current">
-        <circle cx="20" cy="20" r="3.5" />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className="size-[62%] fill-current">
-      <circle cx="9" cy="9" r="4" />
-      <circle cx="30" cy="12" r="2.5" />
-      <circle cx="12" cy="30" r="2.5" />
-      <circle cx="31" cy="31" r="4" />
-    </svg>
-  );
-};
-
 export default function AboutParticleShape({
-  tag = "Creative Direction",
-  title = "Full-Spectrum Agency Architecture",
-  description = "We engineer high-impact visual identities, film PR campaigns, and conversion-driven digital environments that define market leadership.",
-  note = "From strategic brand architecture to red-carpet press rollouts, Mad Parrot delivers end-to-end creative solutions tailored for modern culture.",
-  primaryButton = { text: "Start Your Campaign", href: "#contact" },
-  skills = ["Brand Architecture", "Publicity & Film PR", "Social Media Growth", "Digital Transformation"],
+  tag = "ABOUT MAD PARROT",
+  title = "BUILT ON PASSION FOR VISUAL STORYTELLING",
+  description = "Mad Parrot was founded to create visuals that do more than showcase a service or brand — we tell a story. From residential and commercial cinematography to full-scale brand architecture and film PR, every project is shaped with intent.",
+  note = "With sharp creative direction and meticulous attention to detail, we ensure every campaign feels intentional, distinctive, and unmistakably premium.",
+  primaryButton = { text: "START YOUR CAMPAIGN", href: "#contact" },
+  skills = ["BRAND ARCHITECTURE", "PUBLICITY & FILM PR", "SOCIAL & CAMPAIGNS", "360° CREATIVE PRODUCTION"],
   ariaLabel,
   className = "",
 }: AboutParticleShapeProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { ease, base } = useKitMotion();
-
-  const pop = (rest: number, index: number) => ({
-    hidden: { scale: 0.6, rotate: rest + (rest < 0 ? -8 : 8), opacity: 0 },
-    shown: {
-      scale: 1,
-      rotate: rest,
-      opacity: 1,
-      transition: reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 17, delay: index * 0.06 },
-    },
-  });
-
   return (
-    <section
-      ref={sectionRef}
-      aria-label={ariaLabel ?? tag ?? "About"}
-      className={`relative z-10 flex flex-col overflow-x-clip bg-background pb-[var(--section-space)] pt-[var(--section-space)] text-foreground ${className}`}
-    >
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-[clamp(2rem,4vw,3.5rem)] text-center">
-        {tag && (
-          <NudgeFrame tone="foreground">
-            <p className="px-[0.5rem] py-[0.25rem] font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[-0.03em] whitespace-nowrap text-foreground">{tag}</p>
-          </NudgeFrame>
-        )}
+    <section id="model" aria-label={ariaLabel ?? tag ?? "About"} className={cn("relative py-[var(--section-space)]", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          {/* Left Column: Media Glass Card */}
+          <AppearOnScroll variant="fade" className="h-full">
+            <div className="kit-card relative aspect-[4/3] h-full w-full overflow-hidden rounded-[var(--radius-card)] p-2 min-h-[22rem]">
+              <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)*0.85)]">
+                <Media
+                  src="photo://creative agency team meeting film studio production office"
+                  alt="Mad Parrot creative agency team"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </AppearOnScroll>
 
-        <NudgeHeader title={title} description={description} align="center" />
+          {/* Right Column: Copy & Skills */}
+          <AppearOnScroll variant="fade" delay={0.08} className="flex flex-col items-start">
+            {tag && (
+              <div className="flex items-center gap-2 mb-3">
+                <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+                <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">{tag}</p>
+              </div>
+            )}
 
-        {note && (
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: base, ease, delay: 0.2 }}
-            className="max-w-[32rem] text-center font-[family-name:var(--font-script,var(--font-heading))] text-[length:var(--text-h3)] leading-[1.2] text-muted-foreground"
-          >
-            {note}
-          </motion.p>
-        )}
+            <TwoToneSweepTitle
+              title={title}
+              className="text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium uppercase"
+            />
 
-        {primaryButton && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: base, ease, delay: 0.3 }}
-            className="mt-2"
-          >
-            <a href={primaryButton.href ?? "#contact"} className="btn-primary min-h-[3rem] px-[2rem]">
-              <p className="btn-label">{primaryButton.text}</p>
-            </a>
-          </motion.div>
-        )}
+            {description && (
+              <p className="mt-4 text-[length:var(--text-body-lg)] leading-relaxed text-foreground/85">
+                {description}
+              </p>
+            )}
 
-        {skills && skills.length > 0 && (
-          <motion.ul
-            initial="hidden"
-            whileInView="shown"
-            viewport={{ once: true, margin: "" }}
-            className="mt-[clamp(2rem,5vw,4rem)] flex flex-wrap justify-center gap-[0.75rem]"
-          >
-            {skills.map((skill, index) => {
-              const block = BLOCKS[index % BLOCKS.length];
-              return (
-                <motion.li key={`${skill}-${index}`} variants={pop(0, index)} className="flex max-w-full gap-[0.5rem]">
-                  <p className={`min-w-0 px-[1rem] py-[0.5rem] font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.2] tracking-[-0.03em] ${block}`}>{skill}</p>
-                  <div aria-hidden="true" className={`flex size-[2.25rem] shrink-0 items-center justify-center ${block}`}>
-                    <Glyph index={index} />
-                  </div>
-                </motion.li>
-              );
-            })}
-          </motion.ul>
-        )}
+            {note && (
+              <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-muted-foreground">
+                {note}
+              </p>
+            )}
+
+            {skills && skills.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <span
+                    key={`${skill}-${index}`}
+                    className="kit-chip rounded-full px-3 py-1 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-medium"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {primaryButton && (
+              <div className="mt-8">
+                <a href={primaryButton.href ?? "#contact"} className="btn-primary inline-flex h-11 items-center px-6 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
+                  {primaryButton.text}
+                </a>
+              </div>
+            )}
+          </AppearOnScroll>
+        </div>
       </div>
     </section>
   );

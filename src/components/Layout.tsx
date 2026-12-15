@@ -4,7 +4,7 @@ import FooterDrift from "@/components/sections/footer/FooterDrift";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="grain">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <header data-webild-section="Header">
         <NavbarDrift
           brand="Mad Parrot"
@@ -23,7 +23,11 @@ export default function Layout() {
             },
             {
               name: "Work",
-              href: "#model"
+              href: "#services"
+            },
+            {
+              name: "Contact",
+              href: "#contact"
             }
           ]}
           primaryButton={{
@@ -32,8 +36,7 @@ export default function Layout() {
           }}
         />
       </header>
-      <main className="flex-grow" data-button="default" data-card="glass" data-pattern="grain">
-        <div className="kit-pattern" aria-hidden="true" />
+      <main className="flex-grow">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" data-section="footer">
@@ -57,7 +60,7 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
-                  text: "Selected Works",
+                  text: "About Us",
                   href: "#model"
                 }
               ]

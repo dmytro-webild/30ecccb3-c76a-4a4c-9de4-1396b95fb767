@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue, type Variants } from "motion/react";
+import { useImageReady } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
+import Media from "@/components/kit/Media";
+import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import IndentTitle from "@/components/kit/IndentTitle";
-import BlurReveal from "@/components/kit/BlurReveal";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -34,44 +35,115 @@ const defaultServices: ServiceItem[] = [
     title: "BRANDING & VISUAL IDENTITY",
     description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
     deliverables: ["BRAND POSITIONING", "VISUAL SYSTEMS", "CUSTOM TYPOGRAPHY", "BRAND GUIDELINES"],
-    imageSrc: "https://img.b2bpic.net/free-photo/essential-elements-fashion-design-studio_23-2150414758.jpg",
-    imageAlt: "Essential elements for fashion design in studio",
+    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
+    imageAlt: "High angle measuring tools on desk",
     href: "#contact",
   },
   {
     title: "PUBLICITY & FILM PR",
     description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
     deliverables: ["PRESS LAUNCHES", "RED-CARPET MEDIA", "FILM ROLLOUTS", "MEDIA RELATIONS"],
-    imageSrc: "https://img.b2bpic.net/free-photo/separated-objective-camera_140725-8073.jpg",
-    imageAlt: "Separated objective of camera",
+    imageSrc: "https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15950.jpg",
+    imageAlt: "Professional movie camera lens on a movie set",
     href: "#contact",
   },
   {
     title: "COMMERCIAL & BRAND FILMS",
     description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
     deliverables: ["COMMERCIAL PRODUCTION", "NARRATIVE DIRECTION", "POST-PRODUCTION", "COLOR GRADING"],
-    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-woman-holding-plate_23-2149628631.jpg",
-    imageAlt: "High angle woman holding plate",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg",
+    imageAlt: "Woman placing a bowl of food for the movie team",
     href: "#contact",
   },
   {
     title: "CREATIVE & SHORT-FORM",
     description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
     deliverables: ["SHORT-FORM REELS", "SOCIAL ACTIVATIONS", "CREATIVE DIRECTION", "MOTION GRAPHICS"],
-    imageSrc: "https://img.b2bpic.net/free-photo/freelance-designer-works-photo-editing-project-remote-office_482257-116472.jpg",
-    imageAlt: "Freelance designer works on a photo editing project in a remote office",
+    imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg",
+    imageAlt: "Freelancer asian woman video creator works on a movie project",
     href: "#contact",
   },
 ];
 
+const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const uiSpring = { type: "spring", bounce: 0.2, duration: 1.5 } as const;
+
 const SHRINK = 0.05;
-const TILT = 8;
-const PEEK = 14;
+const TILT = 6;
+const PEEK = 16;
 
-type CardProps = { item: ServiceItem; index: number; total: number; progress: MotionValue<number>; linkText: string };
+const starts = [
+  { rotate: 6, x: 64 },
+  { rotate: -8, y: -48 },
+  { rotate: 10, x: 50, y: 64 },
+  { rotate: -6, x: 30, y: -48 },
+];
 
-const StackedCard = ({ item, index, total, progress, linkText }: CardProps) => {
-  const reduce = useReducedMotion();
+const rise = (y: number): Variants => ({
+  hidden: { opacity: 0, y },
+  shown: { opacity: 1, y: 0, transition: reveal },
+});
+
+const front = (tile: number): Variants => ({
+  hidden: { opacity: 0, x: 0, y: 0, ...starts[tile % starts.length] },
+  shown: { opacity: 1, rotate: tile % 2 === 0 ? -2 : 2, x: 0, y: 0, transition: { ...uiSpring, delay: 0.2 } },
+});
+
+const SEED_W = 16;
+const SEED_H = 12;
+const WASH_W = 144;
+const WASH_H = 108;
+
+const WashCanvas = ({ src }: { src: string }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const image = new Image();
+    image.decoding = "async";
+    image.onload = () => {
+      const seed = document.createElement("canvas");
+      seed.width = SEED_W;
+      seed.height = SEED_H;
+      const seedContext = seed.getContext("2d");
+      if (!seedContext) return;
+      const zoom = 1.4 * Math.max(SEED_W / image.naturalWidth, SEED_H / image.naturalHeight);
+      const width = image.naturalWidth * zoom;
+      const height = image.naturalHeight * zoom;
+      seedContext.filter = "saturate(0.5)";
+      seedContext.imageSmoothingQuality = "high";
+      seedContext.drawImage(image, (SEED_W - width) / 2, (SEED_H - height) / 2, width, height);
+      let source: HTMLCanvasElement = seed;
+      for (const factor of [3, 3]) {
+        const step = document.createElement("canvas");
+        step.width = source.width * factor;
+        step.height = source.height * factor;
+        const stepContext = step.getContext("2d");
+        if (!stepContext) return;
+        stepContext.imageSmoothingQuality = "high";
+        stepContext.drawImage(source, 0, 0, step.width, step.height);
+        source = step;
+      }
+      context.clearRect(0, 0, WASH_W, WASH_H);
+      context.imageSmoothingQuality = "high";
+      context.drawImage(source, 0, 0, WASH_W, WASH_H);
+    };
+    image.src = src;
+    return () => {
+      image.onload = null;
+    };
+  }, [src]);
+
+  return <canvas ref={ref} width={WASH_W} height={WASH_H} aria-hidden="true" data-wash="" className="absolute inset-0 -z-2 size-full opacity-40" />;
+};
+
+type StackTileProps = { item: ServiceItem; index: number; total: number; progress: MotionValue<number>; linkText: string };
+
+const StackTile = ({ item, index, total, progress, linkText }: StackTileProps) => {
+  const reduceMotion = useReducedMotion();
+  const flip = index % 2 === 1;
   const lastIndex = total - 1;
   const segment = 1 / Math.max(lastIndex, 1);
   const start = Math.min(index * segment, 0.999);
@@ -79,69 +151,100 @@ const StackedCard = ({ item, index, total, progress, linkText }: CardProps) => {
   const scale = useTransform(progress, [start, 1], [1, 1 - behind * SHRINK]);
   const rotateX = useTransform(progress, [start, Math.min(start + segment, 1)], [0, behind ? TILT : 0]);
   const dim = useTransform(progress, [start, 1], [0, Math.min(behind * 0.16, 0.5)]);
-  const still = reduce || !behind;
+  const still = reduceMotion || !behind;
+  const tileRef = useRef<HTMLElement>(null);
+  const tileInView = useInView(tileRef, { once: true, margin: "0px 0px -25% 0px" });
+  const tileReady = useImageReady(tileRef, tileInView);
 
   return (
-    <li className="sticky [perspective:1600px]" style={{ top: `calc(clamp(4.5rem, 10svh, 7rem) + ${index * PEEK}px)` }}>
+    <div className="sticky [perspective:1600px]" style={{ top: `calc(clamp(4.5rem, 10svh, 7rem) + ${index * PEEK}px)` }}>
       <motion.article
+        ref={tileRef}
+        initial={reduceMotion ? false : "hidden"}
+        animate={reduceMotion || (tileInView && tileReady) ? "shown" : "hidden"}
         style={still ? undefined : { scale, rotateX }}
-        className="group kit-card relative grid w-full origin-top grid-cols-1 gap-y-[clamp(1.25rem,3vw,2rem)] overflow-hidden rounded-[var(--radius-card)] p-[clamp(0.75rem,1.2vw,1rem)] will-change-transform lg:grid-cols-12 lg:gap-x-[var(--gap)] shadow-sm"
+        data-wash-frame=""
+        className="relative isolate flex origin-top flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-sm will-change-transform lg:block lg:h-[min(76svh,44rem)]"
       >
+        {item.imageSrc && <WashCanvas src={item.imageSrc} />}
+        <div aria-hidden="true" className="absolute inset-0 -z-1 bg-gradient-to-b from-card/60 via-card/20 to-card/5" />
         {item.imageSrc && (
-          <ImageScrollParallax
-            imageSrc={item.imageSrc}
-            imageAlt={item.imageAlt ?? item.title}
-            strength={0.12 + (index % 3) * 0.04}
-            className="aspect-[4/3] rounded-[var(--radius-image)] lg:col-span-7 lg:aspect-[3/2] lg:max-h-[min(62svh,36rem)]"
-          />
-        )}
-        <div className={cn("flex min-w-0 flex-col justify-between gap-[clamp(1.5rem,4vw,2.5rem)] px-[clamp(0.25rem,1vw,0.75rem)] pb-[clamp(0.25rem,1vw,0.75rem)] lg:py-[clamp(0.5rem,1.4vw,1.25rem)] lg:px-[clamp(0.5rem,1.6vw,1.5rem)]", item.imageSrc ? "lg:col-span-5" : "lg:col-span-12")}>
-          <div className="flex items-baseline justify-between gap-4 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] pb-[0.9rem] text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
-            <p aria-hidden="true">[ CAPABILITY 0{index + 1} ]</p>
-            <p aria-hidden="true">0{index + 1} / 0{total}</p>
+          <div
+            className={cn(
+              "relative flex aspect-[4/3] w-full items-center justify-center p-[clamp(24px,5vw,48px)] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:aspect-auto lg:w-1/2 lg:p-[clamp(32px,4vw,64px)]",
+              flip ? "lg:left-0" : "lg:right-0",
+            )}
+          >
+            <motion.div
+              variants={front(index)}
+              style={{ transformPerspective: 1200 }}
+              className="w-[min(100%,28rem)] rounded-[var(--radius-image)] border border-border bg-card p-[8px] shadow-lg"
+            >
+              <Media
+                src={item.imageSrc}
+                alt={item.imageAlt ?? item.title}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full rounded-[calc(var(--radius-image)-6px)] object-cover lg:aspect-[4/5]"
+              />
+            </motion.div>
           </div>
-          <div className="flex flex-col gap-[clamp(0.75rem,1.6vw,1.25rem)]">
-            <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-              <h3 className="text-balance text-[length:var(--text-h2)] font-normal leading-[1] uppercase tracking-[-0.025em] text-foreground">
-                {item.title}
-              </h3>
-            </div>
-            <BlurReveal delay={0.1} className="flex flex-col items-start gap-4">
-              {item.description && (
-                <p className="max-w-[26rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-                  {item.description}
-                </p>
-              )}
+        )}
+        <div
+          className={cn(
+            "relative m-[8px] mt-0 flex flex-col justify-between rounded-[calc(var(--radius-card)-8px)] bg-card p-[24px] text-card-foreground lg:absolute lg:inset-y-0 lg:m-0 lg:my-[8px] lg:w-[calc(50%-8px)] lg:p-[clamp(32px,4vw,48px)]",
+            flip ? "lg:right-[8px]" : "lg:left-[8px]",
+          )}
+        >
+          <div>
+            <motion.div
+              variants={rise(24)}
+              className="mb-[clamp(16px,2.5vw,32px)] flex w-fit max-w-full items-center gap-[8px] rounded-full border border-border bg-background py-[4px] pl-[8px] pr-[14px] text-foreground"
+            >
+              <MadParrotIcon className="size-[15px]" />
+              <p className="truncate text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em]">[ CAPABILITY 0{index + 1} ]</p>
+            </motion.div>
+            <motion.h3
+              variants={rise(48)}
+              className="max-w-[18ch] text-[length:var(--text-h2)] leading-[1.15] tracking-[-0.03em] uppercase font-light text-balance [overflow-wrap:anywhere]"
+            >
+              {item.title}
+            </motion.h3>
+            {item.description && (
+              <motion.p variants={rise(72)} className="mt-[16px] max-w-[30rem] text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
+                {item.description}
+              </motion.p>
+            )}
+          </div>
 
-              {item.deliverables && item.deliverables.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.deliverables.map((d, dIdx) => (
-                    <span key={`${d}-${dIdx}`} className="rounded-full border border-[color-mix(in_srgb,var(--foreground)_15%,transparent)] bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] px-3 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-wider text-foreground/80">
-                      {d}
-                    </span>
-                  ))}
-                </div>
-              )}
+          <div className="mt-6 flex flex-col gap-4">
+            {item.deliverables && item.deliverables.length > 0 && (
+              <motion.div variants={rise(72)} className="flex flex-wrap gap-1.5">
+                {item.deliverables.map((d, dIdx) => (
+                  <span key={`${d}-${dIdx}`} className="rounded-full border border-border bg-muted/70 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-foreground">
+                    {d}
+                  </span>
+                ))}
+              </motion.div>
+            )}
 
-              {item.href && (
-                <a href={item.href} className="btn-link mt-2">
-                  <span>{linkText}</span>
-                  <svg viewBox="0 0 12 12" aria-hidden="true" className="size-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                    <path d="M1 11L11 1M11 1H3M11 1V9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+            {item.href && (
+              <motion.div variants={rise(72)}>
+                <a href={item.href} className="btn-primary btn-sm inline-flex">
+                  {linkText}
                 </a>
-              )}
-            </BlurReveal>
+              </motion.div>
+            )}
           </div>
         </div>
-        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />}
+        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-black" />}
       </motion.article>
-    </li>
+    </div>
   );
 };
 
 export default function ServicesTiltCards({
-  tag = "CAPABILITIES",
+  tag = "SERVICES",
   title = "MAD PARROT CAPABILITIES",
   description = "Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses.",
   items = defaultServices,
@@ -149,41 +252,49 @@ export default function ServicesTiltCards({
   ariaLabel,
   className = "",
 }: ServicesTiltCardsProps) {
-  const reduce = useReducedMotion();
-  const listRef = useRef<HTMLUListElement>(null);
+  const reduceMotion = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.0005 });
   const serviceList = items.length > 0 ? items : defaultServices;
 
   return (
-    <section id="services" aria-label={ariaLabel ?? tag ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
-          {tag && (
-            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">
-              [ 03 / {tag} ]
-            </p>
-          )}
-          <IndentTitle text={title} className="text-[length:var(--text-h1)] uppercase font-normal leading-[1] tracking-[-0.025em] lg:col-span-5 lg:col-start-4" />
-          {description && (
-            <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:self-end">
-              {description}
-            </p>
-          )}
-        </div>
-        <motion.div
-          aria-hidden="true"
-          initial={reduce ? false : { scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border"
-        />
-        <ul ref={listRef} className="mt-[clamp(1.5rem,3vw,3rem)] flex flex-col gap-[12svh]">
-          {serviceList.map((item, index) => (
-            <StackedCard key={index} item={item} index={index} total={serviceList.length} progress={progress} linkText={linkText} />
-          ))}
-        </ul>
+    <section
+      id="services"
+      data-scene
+      aria-label={ariaLabel ?? title}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}
+    >
+      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
+        {tag && (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={reveal}
+            className="mb-[20px] flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-[14px] py-[6px] text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground"
+          >
+            <MadParrotIcon className="size-4 shrink-0 text-foreground" />
+            <span>[ 03 / {tag} ]</span>
+          </motion.div>
+        )}
+        <MakroTitle text={title} className="max-w-[20ch] text-[length:var(--text-h1)] leading-[1.1] uppercase font-light" />
+        {description && (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={reveal}
+            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
+          >
+            {description}
+          </motion.p>
+        )}
+      </div>
+      <div ref={listRef} className="mx-auto flex w-[var(--container)] flex-col gap-[12svh]">
+        {serviceList.map((item, index) => (
+          <StackTile key={index} item={item} index={index} total={serviceList.length} progress={progress} linkText={linkText} />
+        ))}
       </div>
     </section>
   );

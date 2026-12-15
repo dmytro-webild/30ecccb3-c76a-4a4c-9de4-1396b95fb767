@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion } from "motion/react";
-import { driftCount } from "@/components/kit/driftStats";
+import { MadParrotIcon, MadParrotLogo } from "@/components/kit/MadParrotSvg";
 
 type LoaderParticleCountProps = {
   brand?: string;
@@ -14,7 +14,13 @@ type LoaderParticleCountProps = {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export default function LoaderParticleCount({ brand = "Drift", label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
+export default function LoaderParticleCount({
+  brand = "Mad Parrot",
+  label = "Creative Studio",
+  count = 100,
+  introDelay = 1.0,
+  onComplete,
+}: LoaderParticleCountProps) {
   const reduce = useReducedMotion();
   const [done, setDone] = useState(false);
   const numRef = useRef<HTMLParagraphElement>(null);
@@ -30,8 +36,8 @@ export default function LoaderParticleCount({ brand = "Drift", label = "Particle
       finish.current?.();
       return;
     }
-    const fmt = (v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(Math.round(v)));
-    const run = animate(0, count ?? driftCount(), {
+    const fmt = (v: number) => `${Math.round(v)}%`;
+    const run = animate(0, count, {
       duration: Math.max(0.4, introDelay - 0.2),
       ease: EASE,
       onUpdate: (v) => {
@@ -41,7 +47,7 @@ export default function LoaderParticleCount({ brand = "Drift", label = "Particle
     const t = window.setTimeout(() => {
       setDone(true);
       finish.current?.();
-    }, (introDelay + 1) * 1000);
+    }, (introDelay + 0.8) * 1000);
     return () => {
       run.stop();
       window.clearTimeout(t);
@@ -55,31 +61,26 @@ export default function LoaderParticleCount({ brand = "Drift", label = "Particle
       aria-hidden="true"
       initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
       animate={{ clipPath: "inset(0% 0% 100% 0%)" }}
-      transition={{ duration: 0.9, delay: introDelay, ease: EASE }}
+      transition={{ duration: 0.7, delay: introDelay, ease: EASE }}
       className="fixed inset-0 z-[200] bg-background text-foreground"
     >
       <motion.div
-        animate={{ opacity: 0, y: -24 }}
-        transition={{ duration: 0.5, delay: introDelay, ease: EASE }}
-        className="mx-auto flex h-full w-[var(--container)] flex-col justify-between py-7"
+        animate={{ opacity: 0, y: -20 }}
+        transition={{ duration: 0.4, delay: introDelay, ease: EASE }}
+        className="mx-auto flex h-full w-[var(--container)] flex-col justify-between py-10"
       >
-        <div className="flex items-center gap-2.5 text-[length:var(--text-body)]">
-          <svg viewBox="0 0 18 18" className="size-[18px]">
-            <g fill="currentColor">
-              <circle cx="9" cy="2.2" r="1.3" />
-              <circle cx="15.8" cy="9" r="1.3" />
-              <circle cx="9" cy="15.8" r="1.3" />
-              <circle cx="2.2" cy="9" r="1.3" />
-              <circle cx="9" cy="9" r="1.6" />
-            </g>
-          </svg>
-          <p>{brand}</p>
+        <div className="flex items-center gap-3">
+          <MadParrotIcon className="size-6 text-foreground" />
+          <span className="text-xs uppercase tracking-[0.2em] font-medium text-muted-foreground">{brand}</span>
         </div>
-        <div className="grid gap-1.5">
-          <p ref={numRef} className="border-l border-muted-foreground pl-3.5 text-[length:var(--text-display)] font-light tabular-nums leading-none tracking-[-0.035em]">
-            0
+        <div className="flex items-end justify-between border-b border-border pb-6">
+          <div>
+            <MadParrotLogo className="h-9 w-auto text-foreground" />
+            <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+          </div>
+          <p ref={numRef} className="text-4xl font-light tabular-nums tracking-tighter text-foreground">
+            0%
           </p>
-          <p className="pl-[15px] text-[length:var(--text-small)] text-muted-foreground">{label}</p>
         </div>
       </motion.div>
     </motion.div>

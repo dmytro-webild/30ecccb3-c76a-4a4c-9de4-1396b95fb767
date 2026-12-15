@@ -92,7 +92,7 @@ export default function ContactInlineField({
           <AppearOnScroll variant="fade" delay={0.08} className="h-full">
             <div className="kit-card relative aspect-[4/3] h-full w-full overflow-hidden rounded-[var(--radius-card)] p-2 min-h-[22rem]">
               <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)*0.85)]">
-                <Media src="photo://commercial filmmaking camera crew lighting production studio" alt="Mad Parrot studio workspace" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <Media src="https://img.b2bpic.net/free-photo/lots-led-lightning-systems-few-with-color-filters-stairs-movie-set_1268-15946.jpg" alt="Lots of led lightning systems, few with color filters and stairs in movie set" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </div>
             </div>
           </AppearOnScroll>

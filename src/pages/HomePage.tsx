@@ -56,7 +56,7 @@ export default function HomePage() {
             {
               title: "PUBLICITY & FILM PR",
               description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
-              imageSrc: "https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15950.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15950.jpg?_wi=2",
               imageAlt: "Professional movie camera lens on a movie set",
               href: "#contact"
             },

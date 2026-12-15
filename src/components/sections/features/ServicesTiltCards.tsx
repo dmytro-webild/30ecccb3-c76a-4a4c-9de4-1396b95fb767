@@ -126,8 +126,8 @@ export default function ServicesTiltCards({
             transition={reveal}
             className="mb-[20px] flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-[14px] py-[6px] text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground shadow-sm"
           >
-            <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-            <span>03 / {tag}</span>
+            <MadParrotIcon className="size-4 shrink-0 text-primary" />
+            <span>03 {tag}</span>
           </motion.div>
         )}
         <MakroTitle text={title} className="max-w-[20ch] text-[length:var(--text-h1)] leading-[1.1] uppercase font-light" />
@@ -165,8 +165,8 @@ export default function ServicesTiltCards({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-mono text-muted-foreground tracking-widest">0{idx + 1} // CAPABILITY</span>
-                    <MadParrotIcon className="size-4 opacity-40 transition-opacity group-hover:opacity-100" />
+                    <span className="text-[11px] font-mono text-muted-foreground tracking-widest">0{idx + 1} CAPABILITY</span>
+                    <MadParrotIcon className="size-4 text-primary opacity-70 transition-opacity group-hover:opacity-100" />
                   </div>
                   <h3 className="text-[length:var(--text-h3)] font-medium uppercase tracking-tight text-foreground mb-2">
                     {item.title}

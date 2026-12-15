@@ -55,8 +55,8 @@ export default function AboutParticleShape({
               transition={spring}
               className="mb-[20px] flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-[14px] py-[6px] text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground"
             >
-              <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-              <span>04 / {tag}</span>
+              <MadParrotIcon className="size-4 shrink-0 text-primary" />
+              <span>04 {tag}</span>
             </motion.div>
           )}
 
@@ -85,7 +85,7 @@ export default function AboutParticleShape({
           <div className="flex flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-border bg-deep p-[clamp(1.5rem,3vw,2.5rem)] text-deep-foreground lg:col-span-7">
             <div className="flex flex-col gap-4">
               <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] opacity-70">
-                [ STUDIO PHILOSOPHY ]
+                STUDIO PHILOSOPHY
               </p>
               <p className="text-[length:var(--text-h3)] font-light leading-[1.3] text-balance">
                 "{note}"
@@ -102,12 +102,12 @@ export default function AboutParticleShape({
 
           <div className="flex flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.5rem,3vw,2.5rem)] text-card-foreground lg:col-span-5">
             <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
-              [ CORE PILLARS ]
+              CORE PILLARS
             </p>
             <ul className="flex flex-col gap-3">
               {skillList.map((skill, index) => (
                 <li key={`${skill}-${index}`} className="flex items-center gap-3 border-b border-border/60 pb-3 text-[length:var(--text-body-lg)] font-medium uppercase tracking-[0.1em]">
-                  <MadParrotIcon className="size-4 shrink-0 text-foreground" />
+                  <MadParrotIcon className="size-4 shrink-0 text-primary" />
                   <span>{skill}</span>
                 </li>
               ))}

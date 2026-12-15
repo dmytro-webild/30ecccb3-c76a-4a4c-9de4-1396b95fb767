@@ -48,9 +48,9 @@ export default function ContactInlineField({
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[clamp(2rem,4vw,4rem)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-5 lg:justify-between">
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
-              <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-              <span>07 / {subtitle}</span>
+            <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground">
+              <MadParrotIcon className="size-4 shrink-0 text-primary" />
+              <span>06 {subtitle}</span>
             </div>
             <MakroTitle text={title} className="text-[length:var(--text-h1)] leading-[1.05] uppercase tracking-[-0.03em] font-light max-w-[12ch]" />
             {description && (
@@ -95,7 +95,7 @@ export default function ContactInlineField({
                   autoComplete="name"
                   placeholder={namePlaceholder}
                   disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-0 disabled:opacity-60"
                 />
               </div>
               <div className="flex min-w-0 flex-col gap-2">
@@ -110,7 +110,7 @@ export default function ContactInlineField({
                   autoComplete="email"
                   placeholder={emailPlaceholder}
                   disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-0 disabled:opacity-60"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function ContactInlineField({
                 autoComplete="organization"
                 placeholder="Company or Studio Name"
                 disabled={form.sent}
-                className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-0 disabled:opacity-60"
               />
             </div>
 
@@ -140,7 +140,7 @@ export default function ContactInlineField({
                 rows={4}
                 placeholder="Tell us about your brand vision, film rollout, or creative production needs..."
                 disabled={form.sent}
-                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-0 disabled:opacity-60"
               />
             </div>
 

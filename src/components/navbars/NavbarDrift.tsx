@@ -83,7 +83,7 @@ export default function NavbarDrift({
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.75rem] w-auto max-w-[40vw] object-contain" />
             ) : (
               <div className="flex items-center gap-2.5">
-                <MadParrotIcon className="h-5 w-auto text-foreground" />
+                <MadParrotIcon className="h-5 w-auto text-primary" />
                 <MadParrotLogo className="h-4.5 w-auto text-foreground" />
               </div>
             )}

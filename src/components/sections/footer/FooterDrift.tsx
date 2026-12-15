@@ -98,7 +98,7 @@ export default function FooterDrift({
                 <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[clamp(2rem,3vw,2.5rem)] w-auto max-w-[60vw] object-contain" />
               ) : (
                 <div className="flex items-center gap-3">
-                  <MadParrotIcon className="h-6 w-auto text-foreground" />
+                  <MadParrotIcon className="h-6 w-auto text-primary" />
                   <MadParrotLogo className="h-5 w-auto text-foreground" />
                 </div>
               )}

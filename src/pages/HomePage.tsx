@@ -5,23 +5,19 @@ import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards"
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
-import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 
 export default function HomePage() {
   return (
     <>
       <FacetGlowBackdrop />
 
-      <LoaderParticleCount
-        brand="Mad Parrot"
-        label="Creative Studio"
-        introDelay={0.5}
-      />
+      <NameWipeLoader name="MAD PARROT" />
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
           title=""
-          subtitle="01 / CREATIVE STUDIO — 360° CREATIVE CONSULTANCY"
+          subtitle="360° CREATIVE CONSULTANCY"
           description="Mad Parrot is a high-impact creative agency, devoted to the craft of visual storytelling. From brand films and film PR to short-form contents, we create visuals that feel considered, composed, and authentic — cinema-grade production, shaped with precision and delivered with intent."
           primaryButton={{
             text: "START A BRIEF",

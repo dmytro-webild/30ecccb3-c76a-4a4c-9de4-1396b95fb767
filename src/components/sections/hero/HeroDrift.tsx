@@ -87,9 +87,9 @@ export default function HeroDrift({
     >
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {subtitle && (
-          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full border border-border bg-card px-[0.875rem] py-[0.375rem] text-card-foreground">
-            <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-            <p className="truncate text-[length:var(--text-label)] leading-[1.5] uppercase tracking-[0.12em] font-medium">[ 01 / CREATIVE STUDIO ] — {subtitle}</p>
+          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-card-foreground shadow-sm">
+            <MadParrotIcon className="size-4 shrink-0 text-primary" />
+            <p className="truncate text-[length:var(--text-label)] leading-[1.5] uppercase tracking-[0.12em] font-medium">01 CREATIVE STUDIO</p>
           </motion.div>
         )}
 

@@ -38,8 +38,8 @@ export default function AboutParticleShape({
             <div className="kit-card relative aspect-[4/3] h-full w-full overflow-hidden rounded-[var(--radius-card)] p-2 min-h-[22rem]">
               <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)*0.85)]">
                 <Media
-                  src="photo://creative agency team meeting film studio production office"
-                  alt="Mad Parrot creative agency team"
+                  src="https://img.b2bpic.net/free-photo/team-sitting-working_23-2147727617.jpg"
+                  alt="Team sitting and working"
                   className="h-full w-full object-cover"
                 />
               </div>

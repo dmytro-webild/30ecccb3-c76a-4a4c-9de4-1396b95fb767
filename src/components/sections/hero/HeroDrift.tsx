@@ -27,7 +27,7 @@ const calm = { duration: 1.4, ease: [0.22, 1, 0.36, 1] } as const;
 const BOARD_AT = 0.8;
 
 const defaultKpis = [
-  { label: "CAMPAIGNS DELIVERED", value: "250+", delta: "100% CINEMATIC" },
+  { label: "CAMPAIGNS DELIVERED", value: "100+", delta: "100% CINEMATIC" },
   { label: "AVERAGE BRAND LIFT", value: "3.5x", delta: "HIGH IMPACT" },
   { label: "FILM PR ROLLOUTS", value: "60+", delta: "NATIONWIDE" },
 ];

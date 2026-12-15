@@ -17,13 +17,13 @@ type StatementStarPassageProps = {
 };
 
 const partners = [
-  "HORIZON FILMS",
-  "VELO GLOBAL",
-  "STUDIO X",
-  "METRO PR",
+  "SONY MUSIC",
+  "ROYAL SHAKESPEAR COMPANY",
+  "UNIVERSAL MUSIC",
+  "NETFLIX",
   "APEX MEDIA",
-  "NEXTGEN CINEMA",
-  "AURORA PRODUCTIONS",
+  "SMC LIVING",
+  "",
 ];
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
@@ -77,7 +77,7 @@ export default function StatementStarPassage({
 
           <div className="flex flex-col gap-4">
             <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
-              [ TRUSTED BY CREATIVE LEADERS & STUDIOS ]
+              TRUSTED BY CREATIVE LEADERS & STUDIOS
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[length:var(--text-small)] font-medium uppercase tracking-[0.15em] text-foreground/80">
               {partners.map((partner, i) => (

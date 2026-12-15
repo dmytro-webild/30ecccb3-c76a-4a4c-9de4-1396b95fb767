@@ -48,7 +48,7 @@ const DEFAULT_ITEMS: RingItem[] = [
   {
     title: "RESIDENTIAL & COMMERCIAL",
     category: "CINEMATOGRAPHY",
-    imageSrc: "https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355",
+    imageSrc: "https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355&_wi=1",
   },
   {
     title: "CAMPAIGN DIRECTION",

@@ -6,7 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
+
+import { MadParrotLogo } from "@/components/kit/MadParrotSvg";
 
 gsap.registerPlugin(CustomEase);
 
@@ -40,10 +41,10 @@ const NameWipeLoader = ({ onComplete, className }: NameWipeLoaderProps) => {
       gsap
         .timeline({ delay: 0.1, defaults: { ease: EASE }, onComplete: finish })
         .fromTo("[data-panel]", { yPercent: 0 }, { yPercent: 0, duration: 0.1 }, 0)
-        .fromTo("[data-logo]", { scale: 0.85, opacity: 0, y: 35 }, { scale: 1, opacity: 1, y: 0, duration: 0.9 }, 0.1)
+        .fromTo("[data-logo]", { scale: 0.8, opacity: 0, y: 25 }, { scale: 1, opacity: 1, y: 0, duration: 0.9 }, 0.1)
         .set("[data-cover]", { autoAlpha: 0 })
-        .to("[data-logo]", { yPercent: -110, opacity: 0, duration: 0.7 }, "+=0.7")
-        .to("[data-panel]", { yPercent: -100, duration: 0.95 }, "<0.1");
+        .to("[data-logo]", { scale: 1.05, opacity: 0, duration: 0.6 }, "+=0.7")
+        .to("[data-panel]", { yPercent: -100, duration: 0.85 }, "<0.1");
     },
     { scope: ref },
   );
@@ -52,14 +53,11 @@ const NameWipeLoader = ({ onComplete, className }: NameWipeLoaderProps) => {
 
   return (
     <div ref={ref} role="status" aria-label="Loading" className={cn("fixed inset-0 z-[100] overflow-clip pointer-events-none", className)}>
-      <div data-cover className="absolute inset-0 bg-primary" />
-      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-primary px-6 text-white">
-        <div className="overflow-hidden p-4">
-          <div data-logo className="flex items-center justify-center gap-3 text-center">
-            <MadParrotIcon className="h-10 w-10 text-white" />
-            <span className="font-sans text-3xl font-bold tracking-widest text-white md:text-5xl">
-              MAD PARROT
-            </span>
+      <div data-cover className="absolute inset-0 bg-[#121212]" />
+      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#121212] px-6 text-white">
+        <div className="overflow-hidden p-6 flex flex-col items-center justify-center">
+          <div data-logo className="flex flex-col items-center justify-center gap-4 text-center">
+            <MadParrotLogo className="h-20 w-auto md:h-28 text-[#DB95D2] fill-[#DB95D2] drop-shadow-xl" />
           </div>
         </div>
       </div>

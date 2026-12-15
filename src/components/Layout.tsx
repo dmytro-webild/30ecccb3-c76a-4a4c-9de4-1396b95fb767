@@ -10,24 +10,28 @@ export default function Layout() {
           brand="Mad Parrot"
           navItems={[
             {
-              name: "IMPACT",
-              href: "/#galaxy"
+              name: "HOME",
+              href: "/"
             },
             {
-              name: "About",
+              name: "ABOUT",
               href: "/about"
             },
             {
-              name: "Services",
+              name: "SERVICES",
               href: "/services"
             },
             {
-              name: "Work",
+              name: "WORK",
               href: "/work"
             },
             {
-              name: "Contact",
+              name: "CONTACT",
               href: "/contact"
+            },
+            {
+              name: "IMPACT",
+              href: "/#galaxy"
             }
           ]}
           primaryButton={{

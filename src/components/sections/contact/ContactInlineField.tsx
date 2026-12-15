@@ -53,14 +53,14 @@ export default function ContactInlineField({
 
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground overflow-x-clip", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
+      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col items-center gap-6 p-[1.375rem] text-center lg:p-[clamp(2rem,3.5vw,3.5rem)]">
         {subtitle && (
-          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
             {subtitle}
           </BlurReveal>
         )}
 
-        <BlurReveal as="h2" words={title} className="max-w-[14ch] text-balance text-[length:var(--text-display)] font-light uppercase leading-[1.05]">
+        <BlurReveal as="h2" words={title} className="max-w-[14ch] text-balance text-[length:var(--text-display)] font-light uppercase leading-[1.05] tracking-tight">
           {title}
         </BlurReveal>
 
@@ -70,7 +70,7 @@ export default function ContactInlineField({
           </BlurReveal>
         )}
 
-        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[38rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row">
+        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[38rem] flex-col border border-border bg-card/40 backdrop-blur-md lg:flex-row">
           {form.honeypot}
           <input
             name="name"
@@ -78,7 +78,7 @@ export default function ContactInlineField({
             aria-label={namePlaceholder}
             autoComplete="name"
             required
-            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
+            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-foreground/5 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
           />
           <input
             name="email"
@@ -87,10 +87,10 @@ export default function ContactInlineField({
             aria-label={emailPlaceholder}
             autoComplete="email"
             required
-            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
+            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-foreground/5 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
           />
           <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3.25rem] shrink-0 font-mono uppercase">
-            {form.sending ? sendingText : buttonText}
+            <span className="btn-label">{form.sending ? sendingText : buttonText}</span>
           </button>
         </BlurReveal>
 

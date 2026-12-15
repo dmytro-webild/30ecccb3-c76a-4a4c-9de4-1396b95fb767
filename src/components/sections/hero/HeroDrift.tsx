@@ -1,9 +1,9 @@
 "use client";
 
 import BlurReveal from "@/components/kit/BlurReveal";
-import StarButton from "@/components/kit/StarButton";
 import Media from "@/components/kit/Media";
 import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
+import SelfTypingHeadline from "@/components/animation/SelfTypingHeadline";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -32,36 +32,44 @@ export default function HeroDrift({
   introDelay = 0.2,
   className = "",
 }: HeroDriftProps) {
-  const displayTitle = title.trim() ? title : "MADE TO BE SEEN";
-
   return (
     <section
       id="home"
       aria-label="Introduction"
       data-drift="hero"
-      className={cn("relative py-[var(--section-space)] text-foreground overflow-x-clip", className)}
+      className={cn("relative pt-[clamp(6rem,12svh,9rem)] pb-[var(--section-space)] text-foreground overflow-x-clip", className)}
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] pt-[clamp(1rem,3vw,2rem)]">
-        {/* Main Glass Panel for Content */}
-        <div className="flex flex-col gap-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Reference Styled Main Glass Panel */}
+        <div className="kit-glass flex flex-col gap-6 p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
           {subtitle && (
-            <BlurReveal delay={introDelay} className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-muted-foreground">
-              <MadParrotIcon className="size-4 shrink-0 text-primary" />
+            <BlurReveal delay={introDelay} className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent font-semibold">
+              <MadParrotIcon className="size-4 shrink-0 text-accent" />
               <span>{subtitle}</span>
             </BlurReveal>
           )}
 
-          <BlurReveal
-            as="h1"
-            words={displayTitle}
-            delay={introDelay + 0.1}
-            className="max-w-[14ch] text-balance text-[length:var(--text-display)] font-light uppercase leading-[1.05]"
-          />
+          <div className="min-h-[2.5em] flex items-center">
+            <SelfTypingHeadline
+              as="h1"
+              phrases={
+                title.trim()
+                  ? [title]
+                  : [
+                      "MADE TO BE SEEN",
+                      "CINEMA-GRADE PRODUCTION",
+                      "INTENTIONAL STORYTELLING",
+                      "BOLD BRAND ARCHITECTURE"
+                    ]
+              }
+              className="text-[length:var(--text-display)] font-light uppercase leading-[1.05] tracking-tight text-foreground"
+            />
+          </div>
 
           {description && (
             <BlurReveal
               as="p"
-              delay={introDelay + 0.2}
+              delay={introDelay + 0.15}
               className="max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground"
             >
               {description}
@@ -71,26 +79,28 @@ export default function HeroDrift({
           <div className="flex flex-col gap-5 border-t border-border pt-6 lg:flex-row lg:items-end lg:justify-between">
             {tags.length > 0 && (
               <BlurReveal
-                delay={introDelay + 0.3}
+                delay={introDelay + 0.25}
                 className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[length:var(--text-label)] text-muted-foreground"
               >
                 {tags.map((tag, i) => (
                   <div key={tag} className="flex items-center gap-4">
-                    {i > 0 && <div aria-hidden="true" className="hidden size-1 rounded-full bg-current lg:block" />}
+                    {i > 0 && <span aria-hidden="true" className="text-accent">•</span>}
                     <p className="whitespace-nowrap uppercase">{tag}</p>
                   </div>
                 ))}
               </BlurReveal>
             )}
 
-            <BlurReveal delay={introDelay + 0.4} className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
+            <BlurReveal delay={introDelay + 0.35} className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
               {secondaryButton && (
                 <a href={secondaryButton.href} className="btn-secondary">
-                  <p className="btn-label">{secondaryButton.text}</p>
+                  <span className="btn-label">{secondaryButton.text}</span>
                 </a>
               )}
               {primaryButton && (
-                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full lg:w-auto" />
+                <a href={primaryButton.href} className="btn-primary">
+                  <span className="btn-label">{primaryButton.text}</span>
+                </a>
               )}
             </BlurReveal>
           </div>
@@ -99,7 +109,7 @@ export default function HeroDrift({
         {/* Framed Studio Media Reel */}
         <BlurReveal
           delay={introDelay + 0.45}
-          className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-2 backdrop-blur-[14px] lg:p-3"
+          className="kit-glass relative aspect-[16/9] w-full overflow-hidden p-2 lg:p-3"
         >
           <div className="relative size-full overflow-hidden">
             <Media

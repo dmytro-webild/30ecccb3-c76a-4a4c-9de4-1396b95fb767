@@ -28,48 +28,64 @@ function createShapeFromData(shapeData: { outer: number[][]; holes?: number[][][
 }
 
 export default function MadParrotLogo() {
-  const { letterGeometries, birdGeometry, letterMaterial, birdMaterial } = useMemo(() => {
-    const extrudeOptions: THREE.ExtrudeGeometryOptions = {
-      depth: 0.16,
+  const { letterGeometries, birdGeometry, letterMaterial, birdMaterial, centerOffset } = useMemo(() => {
+    const letterExtrudeOptions: THREE.ExtrudeGeometryOptions = {
+      depth: 0.14,
       bevelEnabled: true,
       bevelThickness: 0.02,
       bevelSize: 0.015,
-      bevelSegments: 4,
+      bevelSegments: 5,
+    };
+
+    const birdExtrudeOptions: THREE.ExtrudeGeometryOptions = {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.035,
+      bevelSize: 0.02,
+      bevelSegments: 6,
     };
 
     const lGeos: THREE.ExtrudeGeometry[] = [];
     let bGeo: THREE.ExtrudeGeometry | null = null;
 
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    genrefData.shapes.forEach((s) => {
+      s.outer.forEach(([x, y]) => {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      });
+    });
+
+    const midX = (minX + maxX) / 2;
+    const midY = (minY + maxY) / 2;
+
     genrefData.shapes.forEach((s, idx) => {
       const shape = createShapeFromData(s);
-      const geo = new THREE.ExtrudeGeometry(shape, extrudeOptions);
       if (idx === 1) {
-        bGeo = geo;
+        bGeo = new THREE.ExtrudeGeometry(shape, birdExtrudeOptions);
       } else {
-        lGeos.push(geo);
+        lGeos.push(new THREE.ExtrudeGeometry(shape, letterExtrudeOptions));
       }
     });
 
     const lMat = new THREE.MeshPhysicalMaterial({
       name: "paint",
       color: new THREE.Color("#f8fafc"),
-      roughness: 0.22,
+      roughness: 0.2,
       metalness: 0.15,
-      clearcoat: 0.4,
+      clearcoat: 0.5,
       clearcoatRoughness: 0.1,
     });
 
-    const accentHex = (typeof window !== "undefined"
-      ? getComputedStyle(document.documentElement).getPropertyValue("--primary-cta").trim()
-      : "") || "#ec4899";
-
     const bMat = new THREE.MeshPhysicalMaterial({
       name: "accent",
-      color: new THREE.Color(accentHex),
-      roughness: 0.18,
-      metalness: 0.1,
-      clearcoat: 0.7,
-      clearcoatRoughness: 0.08,
+      color: new THREE.Color("#DB95D2"),
+      roughness: 0.15,
+      metalness: 0.2,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.05,
     });
 
     return {
@@ -77,17 +93,22 @@ export default function MadParrotLogo() {
       birdGeometry: bGeo,
       letterMaterial: lMat,
       birdMaterial: bMat,
+      centerOffset: [-midX, -midY, -0.08] as [number, number, number],
     };
   }, []);
 
   return (
-    <group position={[0, 0, -0.08]}>
-      {letterGeometries.map((geo, index) => (
-        <mesh key={`letter-${index}`} geometry={geo} material={letterMaterial} />
-      ))}
-      {birdGeometry && (
-        <mesh geometry={birdGeometry} material={birdMaterial} />
-      )}
+    <group position={centerOffset}>
+      <group name="part-bird">
+        {birdGeometry && (
+          <mesh geometry={birdGeometry} material={birdMaterial} position={[0, 0, 0.02]} />
+        )}
+      </group>
+      <group name="part-wordmark">
+        {letterGeometries.map((geo, index) => (
+          <mesh key={`letter-${index}`} geometry={geo} material={letterMaterial} />
+        ))}
+      </group>
     </group>
   );
 }

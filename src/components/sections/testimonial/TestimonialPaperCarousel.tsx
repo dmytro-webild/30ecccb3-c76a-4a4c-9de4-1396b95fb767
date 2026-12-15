@@ -29,22 +29,22 @@ const defaultTestimonials: Testimonial[] = [
     quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
     name: "Siddharth Malhotra",
     role: "Producer, Horizon Films",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-handsome-fashion-stylish-hipster-businessman-model-dressed-elegant-brown-suit-sitting-near-dark-studio_158538-11301.jpg",
-    imageAlt: "portrait of Siddharth Malhotra",
+    imageSrc: "https://img.b2bpic.net/free-photo/closeup-portrait-handsome-confident-stylish-hipster-lambersexual-model-sexy-man-dressed-jeans-jacket-fashion-male-posing-grey-background-studio_158538-26531.jpg",
+    imageAlt: "Closeup portrait of handsome confident stylish hipster lambersexual model Sexy man dressed in jeans jacket Fashion male ",
   },
   {
     quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
     name: "Aria Vance",
     role: "CMO, Velo Global",
-    imageSrc: "https://img.b2bpic.net/free-photo/women-career-education-people-concept-portrait-smart-attractive-woman-sitting-floor-lean-wall-as-relaxing-have-break-after-courses-holding-mobile-phone-smiling-happy_197531-22171.jpg",
-    imageAlt: "portrait of Aria Vance",
+    imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-girl-studio-fashion-portrait_1328-2189.jpg",
+    imageAlt: "young beautiful girl in studio, fashion portrait",
   },
   {
     quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
     name: "Karan Johar",
     role: "Managing Director, Studio X",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
-    imageAlt: "portrait of Karan Johar",
+    imageSrc: "https://img.b2bpic.net/free-photo/handsome-man-outdoors-portrait_158595-3553.jpg",
+    imageAlt: "Handsome man outdoors portrait",
   },
 ];
 

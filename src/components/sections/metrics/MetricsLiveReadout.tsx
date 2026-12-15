@@ -55,10 +55,10 @@ export default function MetricsLiveReadout({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={SPRING}
-                className="flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground"
+                className="flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground shadow-sm"
               >
-                <MadParrotIcon className="size-4 shrink-0 text-foreground" />
-                <p className="whitespace-nowrap">[ 05 / {note} ]</p>
+                <MadParrotIcon className="size-4 shrink-0 text-primary" />
+                <p className="whitespace-nowrap">05 {note}</p>
               </motion.div>
             )}
             {title && (

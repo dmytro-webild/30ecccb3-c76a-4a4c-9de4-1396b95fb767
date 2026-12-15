@@ -8,11 +8,11 @@
 }
 
 :root {
-  --primary-cta: #0c0c0c;
+  --primary-cta: #7c3aed;
   --primary-cta-text: #ffffff;
   --secondary-cta: #ffffff;
-  --secondary-cta-text: #0c0c0c;
-  --background-accent: #0c0c0c;
+  --secondary-cta-text: #7c3aed;
+  --background-accent: #7c3aed;
 
   --background: #ffffff;
   --foreground: #0c0c0c;
@@ -259,7 +259,7 @@
   }
 
   .btn-primary::before {
-    background: var(--foreground);
+    background: #5b21b6;
   }
 
   .btn-primary::after {
@@ -277,15 +277,15 @@
   }
 
   .btn-secondary::before {
-    background: var(--foreground);
+    background: var(--primary);
   }
 
   .btn-secondary::after {
-    background: var(--background);
+    background: var(--primary-foreground);
   }
 
   .btn-secondary:hover {
-    color: var(--background);
+    color: var(--primary-foreground);
   }
 
   .btn-secondary.btn-nav {

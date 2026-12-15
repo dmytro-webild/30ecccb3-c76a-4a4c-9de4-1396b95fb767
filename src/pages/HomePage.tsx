@@ -49,29 +49,29 @@ export default function HomePage() {
             {
               title: "BRANDING & VISUAL IDENTITY",
               description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
-              imageSrc: "photo://branding visual identity creative agency logo design studio",
-              imageAlt: "Branding and design process",
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
+              imageAlt: "High angle measuring tools on desk",
               href: "#contact"
             },
             {
               title: "PUBLICITY & FILM PR",
               description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
-              imageSrc: "photo://film pr red carpet movie premiere media production camera",
-              imageAlt: "Film PR and media production",
+              imageSrc: "https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15950.jpg",
+              imageAlt: "Professional movie camera lens on a movie set",
               href: "#contact"
             },
             {
               title: "COMMERCIAL & BRAND FILMS",
               description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
-              imageSrc: "photo://commercial filmmaking camera crew lighting production studio",
-              imageAlt: "Commercial film production crew",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg",
+              imageAlt: "Woman placing a bowl of food for the movie team",
               href: "#contact"
             },
             {
               title: "CREATIVE & SHORT-FORM",
               description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
-              imageSrc: "photo://short form content creation video editing creative studio",
-              imageAlt: "Creative short-form content studio",
+              imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg",
+              imageAlt: "Freelancer asian woman video creator works on a movie project",
               href: "#contact"
             }
           ]}
@@ -129,22 +129,22 @@ export default function HomePage() {
               quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
               name: "Siddharth Malhotra",
               role: "Producer, Horizon Films",
-              imageSrc: "photo://film producer man portrait professional studio",
-              imageAlt: "Film producer portrait"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-handsome-fashion-stylish-hipster-businessman-model-dressed-elegant-brown-suit-sitting-near-dark-studio_158538-11301.jpg",
+              imageAlt: "portrait of handsome fashion stylish hipster businessman model dressed in elegant brown suit sitting near dark in studio"
             },
             {
               quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
               name: "Aria Vance",
               role: "CMO, Velo Global",
-              imageSrc: "photo://corporate woman executive portrait studio",
-              imageAlt: "Marketing Director portrait"
+              imageSrc: "https://img.b2bpic.net/free-photo/women-career-education-people-concept-portrait-smart-attractive-woman-sitting-floor-lean-wall-as-relaxing-have-break-after-courses-holding-mobile-phone-smiling-happy_197531-22171.jpg",
+              imageAlt: "Women career, education and people concept. Portrait of smart attractive woman sitting on floor and lean wall as relaxin"
             },
             {
               quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
               name: "Karan Johar",
               role: "Managing Director, Studio X",
-              imageSrc: "photo://studio director executive portrait",
-              imageAlt: "Studio Director portrait"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
+              imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."
             }
           ]}
         />

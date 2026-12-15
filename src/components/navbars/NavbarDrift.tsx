@@ -58,15 +58,12 @@ export default function NavbarDrift({
         className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between py-3 px-[var(--gutter)] text-foreground ${className}`}
       >
         <div className="kit-glass mx-auto flex w-[var(--container)] items-center justify-between p-2.5 px-4">
-          <a href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80" aria-label={brand}>
+          <a href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80" aria-label={brand || "Mad Parrot"}>
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-6 w-auto object-contain" />
+              <img src={logoSrc} alt={brand || "Mad Parrot"} loading="eager" decoding="async" className="h-6 w-auto object-contain" />
             ) : (
               <MadParrotLogo className="h-6 w-auto text-foreground fill-current shrink-0" />
             )}
-            <span className="font-mono text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-foreground">
-              {brand}
-            </span>
           </a>
 
           <div className="hidden items-center gap-7 md:flex">

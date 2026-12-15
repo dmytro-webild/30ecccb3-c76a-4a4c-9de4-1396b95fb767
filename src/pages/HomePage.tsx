@@ -1,6 +1,4 @@
 import FacetGlowBackdrop from "@/components/kit/FacetGlowBackdrop";
-import ModelStage from "@/components/kit/ModelStage";
-import MadParrotLogo from "@/components/models/MadParrotLogo";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
@@ -13,7 +11,6 @@ export default function HomePage() {
   return (
     <>
       <FacetGlowBackdrop />
-      <ModelStage model={<MadParrotLogo />} />
 
       <NameWipeLoader />
 

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -86,10 +87,8 @@ export default function StatementStarPassage({
             </BlurReveal>
           )}
 
-          <div className="flex justify-end pt-4 border-t border-border mt-2">
-            <a href="#contact" className="btn-primary">
-              <span className="btn-label">START A BRIEF</span>
-            </a>
+          <div className="flex justify-end pt-4 mt-2">
+            <ButtonArrow text="START A BRIEF" href="#contact" variant="primary" />
           </div>
         </div>
 

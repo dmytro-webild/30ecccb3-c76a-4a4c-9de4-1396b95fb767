@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -109,9 +110,7 @@ export default function AboutParticleShape({
 
           {primaryButton && (
             <BlurReveal delay={0.2} className="shrink-0 pt-2 lg:pt-0">
-              <a href={primaryButton.href} className="btn-primary">
-                <span className="btn-label">{primaryButton.text}</span>
-              </a>
+              <ButtonArrow text={primaryButton.text} href={primaryButton.href} variant="primary" />
             </BlurReveal>
           )}
         </div>

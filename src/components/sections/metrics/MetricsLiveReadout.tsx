@@ -1,13 +1,13 @@
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import BlurReveal from "@/components/kit/BlurReveal";
-import { useDriftStats, type DriftStats } from "@/components/kit/driftStats";
+import IndentTitle from "@/components/kit/IndentTitle";
+import MakroCounter from "@/components/kit/MakroCounter";
+import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Live = keyof DriftStats;
-
-type Item = { value: string; label: string; live?: Live };
+type Item = { value: string; label: string };
 
 type MetricsLiveReadoutProps = {
   title?: string;
@@ -17,56 +17,44 @@ type MetricsLiveReadoutProps = {
   className?: string;
 };
 
-const FORMAT: Record<Live, (n: number) => string> = {
-  count: (n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n)),
-  frameMs: (n) => n.toFixed(1),
-  firstFrame: (n) => n.toFixed(1),
-  fps: (n) => String(Math.round(n)),
-};
-
 const DEFAULT_ITEMS: Item[] = [
-  { value: "64k", label: "Live particles", live: "count" },
-  { value: "8.3", label: "Frame time, ms", live: "frameMs" },
-  { value: "0.4", label: "First frame, secs", live: "firstFrame" },
-  { value: "120", label: "Frames per sec", live: "fps" },
+  { value: "250+", label: "360° Campaigns Delivered" },
+  { value: "3.5x", label: "Average Brand Reach Lift" },
+  { value: "60+", label: "Film PR Campaigns" },
+  { value: "99.4%", label: "Client Retention Rate" },
 ];
 
 const MetricsLiveReadout = ({
-  title = "Every pointer, a reply",
-  description = "Each particle on this page is drawn live. The numbers below are measured in your browser as you read.",
+  title = "Measurable creative impact",
+  description = "We measure success through expanded brand reach, viral audience engagement, and high revenue conversion.",
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
 }: MetricsLiveReadoutProps) => {
-  const stats = useDriftStats();
-  const show = (item: Item) => (item.live && stats[item.live] > 0 ? FORMAT[item.live](stats[item.live]) : item.value);
+  const kit = useKitMotion();
+  const reduce = useReducedMotion();
 
   return (
-    <section data-drift="galaxy" aria-label={ariaLabel ?? title} className={cn("relative flex min-h-svh flex-col justify-between gap-[clamp(14rem,40svh,24rem)] py-[var(--section-space)]", className)}>
-      <div className="mx-auto w-[var(--container)] text-center">
-        <div className="mx-auto w-fit max-w-full border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
-          <BlurReveal as="h2" className="mx-auto max-w-[14ch] text-balance text-[length:var(--text-h1)]">
-            {title}
-          </BlurReveal>
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+          <p className="text-[length:var(--text-label)] text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">Performance</p>
+          <IndentTitle text={title} className="text-[length:var(--text-h1)] lg:col-span-5 lg:col-start-4" />
+          {description && <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:self-end">{description}</p>}
         </div>
-      </div>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
-        {description && (
-          <BlurReveal as="p" delay={0.1} className="max-w-[24rem] text-balance text-center text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-            {description}
-          </BlurReveal>
-        )}
-        <div className="w-full overflow-hidden border-t border-border">
-          <ul className="-mb-px -ml-px grid grid-cols-2 lg:grid-cols-4">
-            {items.map((item, i) => (
-              <li key={i} className="flex flex-col gap-1.5 border-b border-l border-border px-4 py-6 lg:px-[var(--gutter)] lg:pt-[2.875rem] lg:pb-[3.125rem]">
-                {item.live && <p className="sr-only">{item.value}</p>}
-                <p aria-hidden={item.live ? true : undefined} className="whitespace-nowrap border-l border-muted-foreground pl-3.5 text-[length:var(--text-h3)] font-light leading-[1.1] tabular-nums">{show(item)}</p>
-                <p className="pl-[0.9375rem] text-[length:var(--text-small)] leading-[1.35] text-muted-foreground">{item.label}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <motion.div aria-hidden="true" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: kit.slow, ease: kit.ease }} className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border" />
+        <ul className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-2 gap-x-[var(--gap)] gap-y-10 lg:grid-cols-4">
+          {items.map((item, index) => (
+            <motion.li key={index} initial={reduce ? "show" : "hide"} whileInView="show" viewport={{ once: true }} className="flex min-w-0 flex-col gap-3">
+              <div className="overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                <motion.div variants={{ hide: { y: "105%" }, show: { y: "0%" } }} transition={{ duration: kit.slow, ease: kit.ease, delay: (index % 4) * 0.08 }}>
+                  <MakroCounter value={item.value} className="whitespace-nowrap text-[length:calc(var(--text-h1)*1.15)] leading-[1] tracking-[-0.045em] tabular-nums font-normal" />
+                </motion.div>
+              </div>
+              <p className="max-w-[16rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.label}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,12 +1,13 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import IndentTitle from "@/components/kit/IndentTitle";
 import BlurReveal from "@/components/kit/BlurReveal";
-import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
-import Media from "@/components/kit/Media";
+import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
+import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 type Service = { title: string; description?: string; imageSrc?: string; imageAlt?: string; href?: string; linkText?: string };
 
@@ -20,70 +21,114 @@ type ServicesTiltCardsProps = {
   className?: string;
 };
 
+const SHRINK = 0.05;
+const TILT = 8;
+const PEEK = 14;
+
+type CardProps = { item: Service; index: number; total: number; progress: MotionValue<number>; defaultLinkText?: string };
+
+const Card = ({ item, index, total, progress, defaultLinkText = "Explore solution" }: CardProps) => {
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const lastIndex = total - 1;
+  const segment = 1 / Math.max(lastIndex, 1);
+  const start = Math.min(index * segment, 0.999);
+  const behind = lastIndex - index;
+  const scale = useTransform(progress, [start, 1], [1, 1 - behind * SHRINK]);
+  const rotateX = useTransform(progress, [start, Math.min(start + segment, 1)], [0, behind ? TILT : 0]);
+  const dim = useTransform(progress, [start, 1], [0, Math.min(behind * 0.16, 0.5)]);
+  const still = reduce || !behind;
+
+  return (
+    <li className="sticky [perspective:1600px]" style={{ top: `calc(clamp(4.5rem, 10svh, 7rem) + ${index * PEEK}px)` }}>
+      <motion.article
+        style={still ? undefined : { scale, rotateX }}
+        className="group relative grid w-full origin-top grid-cols-1 gap-y-[clamp(1.25rem,3vw,2rem)] overflow-hidden rounded-[var(--radius-card)] border border-border bg-card p-[clamp(0.75rem,1.2vw,1rem)] text-card-foreground will-change-transform lg:grid-cols-12 lg:gap-x-[var(--gap)] shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_10%,transparent)]"
+      >
+        {item.imageSrc && (
+          <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.12 + (index % 3) * 0.04} className="aspect-[4/3] rounded-[var(--radius-image)] lg:col-span-7 lg:aspect-[3/2] lg:max-h-[min(62svh,36rem)]" />
+        )}
+        <div className={cn("flex min-w-0 flex-col justify-between gap-[clamp(1.5rem,4vw,2.5rem)] px-[clamp(0.25rem,1vw,0.75rem)] pb-[clamp(0.25rem,1vw,0.75rem)] lg:py-[clamp(0.5rem,1.4vw,1.25rem)] lg:px-[clamp(0.5rem,1.6vw,1.5rem)]", item.imageSrc ? "lg:col-span-5" : "lg:col-span-12")}>
+          <div className="flex items-baseline justify-between gap-4 border-b border-border pb-[0.9rem] text-[length:var(--text-label)] tabular-nums text-muted-foreground">
+            <p aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+            <p aria-hidden="true">/ {String(total).padStart(2, "0")}</p>
+          </div>
+          <div className="flex flex-col gap-[clamp(0.75rem,1.6vw,1.25rem)]">
+            <motion.div initial={reduce ? "show" : "hide"} whileInView="show" viewport={{ once: true }} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+              <motion.h3 variants={{ hide: { y: "105%" }, show: { y: "0%" } }} transition={{ duration: kit.slow, ease: kit.ease }} className="text-balance text-[length:var(--text-h2)] leading-[1] [overflow-wrap:anywhere]">
+                {item.title}
+              </motion.h3>
+            </motion.div>
+            <BlurReveal delay={0.1} className="flex flex-col items-start gap-3">
+              {item.description && <p className="max-w-[26rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
+              {item.href && (
+                <a href={item.href} className="btn-link">
+                  {item.linkText ?? defaultLinkText}
+                  <svg viewBox="0 0 12 12" aria-hidden="true" className="size-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    <path d="M 1 6 L 11 6 M 6 1 L 11 6 L 6 11" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </a>
+              )}
+            </BlurReveal>
+          </div>
+        </div>
+        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />}
+      </motion.article>
+    </li>
+  );
+};
+
 const ServicesTiltCards = ({
-  tag = "Services",
-  title = "What we build",
+  tag = "360° Creative Solutions",
+  title = "Capabilities engineered for brand leadership",
   description,
   items = [
-    { title: "Forecasting", description: "Demand and revenue models that update as new data lands.", href: "#" },
-    { title: "Search over your data", description: "Ask questions in plain words and get answers with their sources.", href: "#" },
-    { title: "Data pipelines", description: "Clean, tested feeds from every system you already run.", href: "#" },
+    {
+      title: "Branding & Visual Identity",
+      description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
+      imageSrc: "https://img.b2bpic.net/free-photo/female-web-designer-taking-notes-office_23-2149749859.jpg",
+      imageAlt: "Branding and design process",
+      href: "#contact",
+    },
+    {
+      title: "Publicity & Film PR",
+      description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
+      imageSrc: "https://img.b2bpic.net/free-photo/modern-office-space-with-futuristic-decor-furniture_23-2151797686.jpg",
+      imageAlt: "Film PR and media production",
+      href: "#contact",
+    },
+    {
+      title: "Social Media & Growth",
+      description: "Viral content creation, creator partnerships, data-driven audience activation, and high-converting ad creative.",
+      imageSrc: "https://img.b2bpic.net/free-photo/futuristic-kitchen-interior-design_23-2151821338.jpg",
+      imageAlt: "Social media creative studio",
+      href: "#contact",
+    },
   ],
-  linkText = "Learn more",
+  linkText = "Explore solution",
   ariaLabel,
   className,
 }: ServicesTiltCardsProps) => {
-  const withImages = items.some((item) => item.imageSrc);
+  const kit = useKitMotion();
+  const reduce = useReducedMotion();
+  const listRef = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.0005 });
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
-        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
-          {tag && (
-            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-              {tag}
-            </BlurReveal>
-          )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
-          {description && (
-            <BlurReveal as="p" delay={0.15} className="max-w-[22.5rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
-              {description}
-            </BlurReveal>
-          )}
+    <section aria-label={ariaLabel ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+          {tag && <p className="text-[length:var(--text-label)] text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">{tag}</p>}
+          <IndentTitle text={title} className="text-[length:var(--text-h1)] lg:col-span-5 lg:col-start-4" />
+          {description && <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:self-end">{description}</p>}
         </div>
-        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div aria-hidden="true" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: "" }} transition={{ duration: kit.slow, ease: kit.ease }} className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border" />
+        <ul ref={listRef} className="mt-[clamp(1.5rem,3vw,3rem)] flex flex-col gap-[12svh]">
           {items.map((item, index) => (
-            <DepthTiltCard key={index} maxTilt={6} className="h-full">
-              <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-[1.375rem] lg:p-8">
-                  <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)]">{`[ ${pad(index + 1)} ]`}</p>
-                  {withImages && (
-                    <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(120%_90%_at_70%_20%,color-mix(in_srgb,var(--accent)_70%,white),color-mix(in_srgb,var(--accent)_45%,var(--deep))_45%,var(--deep))]">
-                      {item.imageSrc && (
-                        <Media
-                          src={item.imageSrc}
-                          alt={item.imageAlt ?? ""}
-                          loading="lazy"
-                          decoding="async"
-                          className="absolute inset-0 size-full scale-[1.06] object-cover mix-blend-multiply brightness-90 contrast-[1.4] grayscale"
-                        />
-                      )}
-                    </div>
-                  )}
-                  <div className="mt-auto flex flex-col gap-3">
-                    <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
-                    {item.description && (
-                      <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
-                    )}
-                  </div>
-                  {item.href && (
-                    <a href={item.href} className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)]">
-                      {item.linkText ?? linkText}
-                    </a>
-                  )}
-              </BlurReveal>
-            </DepthTiltCard>
+            <Card key={index} item={item} index={index} total={items.length} progress={progress} defaultLinkText={linkText} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

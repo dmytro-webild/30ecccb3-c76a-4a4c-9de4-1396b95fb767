@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
 type NavbarDriftProps = {
@@ -11,78 +12,85 @@ type NavbarDriftProps = {
 };
 
 export default function NavbarDrift({
-  brand = "Drift",
+  brand = "Mad Parrot",
   navItems = [
     { name: "Home", href: "#home" },
-    { name: "Engine", href: "#engine" },
-    { name: "Work", href: "#work" },
-    { name: "About", href: "#about" },
+    { name: "About", href: "#stars" },
+    { name: "Services", href: "#services" },
+    { name: "Work", href: "#model" },
   ],
-  primaryButton = { text: "Contact", href: "#contact" },
+  primaryButton = { text: "Get in Touch", href: "#contact" },
   className,
 }: NavbarDriftProps) {
   const [open, setOpen] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
-  useMenuDialog(open, panelRef, () => setOpen(false));
+  const panelRef = useRef<HTMLElement>(null);
+  useMenuDialog(open, panelRef, () => setOpen(false), false);
+  const { scrollY } = useScroll();
+  const shade = useTransform(scrollY, [0, 120], [0, 1]);
 
   return (
-    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(41.25rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
-      <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
-        <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
-          <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
-            <svg viewBox="0 0 18 18" aria-hidden="true" className="size-[18px]">
-              <g fill="currentColor">
-                <circle cx="9" cy="2.2" r="1.3" />
-                <circle cx="15.8" cy="9" r="1.3" />
-                <circle cx="9" cy="15.8" r="1.3" />
-                <circle cx="2.2" cy="9" r="1.3" />
-                <circle cx="13.8" cy="4.2" r=".9" />
-                <circle cx="13.8" cy="13.8" r=".9" />
-                <circle cx="4.2" cy="13.8" r=".9" />
-                <circle cx="4.2" cy="4.2" r=".9" />
-                <circle cx="9" cy="9" r="1.6" />
-              </g>
-            </svg>
-            <p className="whitespace-nowrap">{brand}</p>
-          </a>
-          <nav aria-label="Main" className="hidden items-center gap-[1.625rem] min-[94.5rem]:flex">
+    <header ref={panelRef} className={`fixed inset-x-0 top-0 z-50 text-foreground ${className ?? ""}`}>
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 bg-[color-mix(in_srgb,var(--background)_55%,transparent)] transition-opacity duration-500 ease-[var(--ease-out)] lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      <motion.div aria-hidden="true" style={{ opacity: open ? 1 : shade }} className="absolute inset-0 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-[14px]" />
+      <div className="relative mx-auto flex h-[3.75rem] w-[var(--container)] items-center justify-between gap-6">
+        <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 text-[var(--accent)]">
+            <path
+              fill="currentColor"
+              fillRule="evenodd"
+              d="M 12.44 2.00 L 13.40 2.00 L 14.83 2.50 L 16.30 3.31 L 16.90 3.94 L 19.56 4.39 L 21.03 5.25 L 22.00 6.20 L 22.00 6.42 L 18.74 6.42 L 20.07 6.56 L 19.79 7.15 L 19.20 7.60 L 19.43 8.91 L 19.33 11.16 L 18.23 13.78 L 16.80 15.45 L 14.83 16.67 L 12.67 17.26 L 10.23 17.12 L 8.07 16.31 L 3.84 22.00 L 2.00 18.57 L 12.44 10.22 Z M 15.70 3.94 L 14.97 4.53 L 14.60 5.25 L 14.60 6.79 L 15.10 7.15 L 15.56 7.01 L 16.16 6.42 L 16.53 5.48 L 16.44 4.17 L 16.16 3.94 Z"
+            />
+          </svg>
+          <p className="whitespace-nowrap font-semibold tracking-tight text-foreground">{brand}</p>
+        </a>
+        <div className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main" className="flex items-center gap-6">
             {navItems.map((item) => (
-              <a key={item.href + item.name} href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none">
+              <a key={item.href + item.name} href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] transition-opacity duration-300 hover:opacity-60">
                 {item.name}
               </a>
             ))}
           </nav>
-          <div className="flex h-full items-center gap-1.5">
-            <a href={primaryButton.href} className="btn-primary hidden h-full min-h-0 gap-2 px-3.5 text-[length:var(--text-small)] lg:flex">
-              <p>{primaryButton.text}</p>
-              <p aria-hidden="true">·</p>
+          {primaryButton && (
+            <a href={primaryButton.href} className="btn-primary min-h-[2.375rem] px-5">
+              {primaryButton.text}
             </a>
-            <button
-              type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="relative flex aspect-square h-full items-center justify-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_40%,transparent)] min-[94.5rem]:hidden"
-            >
-              <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
-              <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3px]"}`} />
-            </button>
-          </div>
+          )}
         </div>
-        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] lg:absolute lg:right-[-1px] lg:top-full lg:mt-[7px] lg:w-[22rem] lg:bg-background min-[94.5rem]:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
-          <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="flex flex-col border-t border-border px-4 pb-4 pt-2 lg:border">
-              {navItems.map((item) => (
-                <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-3.5 text-[length:var(--text-h3)] font-light tracking-[-0.03em]">
-                  {item.name}
-                </a>
-              ))}
-              <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full lg:hidden">
-                <p className="btn-label">{primaryButton.text}</p>
-              </a>
-            </nav>
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="relative -mr-2 flex h-11 w-[2.875rem] cursor-pointer items-center justify-center lg:hidden"
+        >
+          <div aria-hidden="true" className={`absolute h-[1.5px] w-[1.875rem] bg-current transition-transform duration-500 ease-[var(--ease-out)] ${open ? "rotate-45" : "-translate-y-[6px]"}`} />
+          <div aria-hidden="true" className={`absolute h-[1.5px] w-[1.875rem] bg-current transition-transform duration-500 ease-[var(--ease-out)] ${open ? "-rotate-45" : "translate-y-[6px]"}`} />
+        </button>
+      </div>
+      <div
+        inert={!open}
+        className={`absolute inset-x-0 top-full max-h-[calc(100svh-4.5rem)] overflow-y-auto pt-2 transition-[opacity,translate] duration-500 ease-[var(--ease-out)] lg:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}
+      >
+        <nav aria-label="Mobile" className="mx-auto flex w-[var(--container)] flex-col rounded-[var(--radius-card)] border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-card p-2 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_10%,transparent)]">
+          {navItems.map((item, i) => (
+            <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className={`flex items-center justify-between rounded-[var(--radius)] px-3 py-3.5 text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] transition-colors duration-300 ${i < navItems.length - 1 ? "border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)]" : ""} hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]`}>
+              {item.name}
+              <svg viewBox="0 0 12 12" aria-hidden="true" className="size-[10px] opacity-50">
+                <path d="M 1 6 L 11 6 M 6 1 L 11 6 L 6 11" stroke="currentColor" strokeWidth="1.6" fill="none" />
+              </svg>
+            </a>
+          ))}
+          {primaryButton && (
+            <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
+              {primaryButton.text}
+            </a>
+          )}
+        </nav>
       </div>
     </header>
   );

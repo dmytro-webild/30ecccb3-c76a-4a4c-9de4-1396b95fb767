@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import IndentTitle from "@/components/kit/IndentTitle";
 import BlurReveal from "@/components/kit/BlurReveal";
+import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -18,18 +21,18 @@ type AboutParticleShapeProps = {
   className?: string;
 };
 
-const STAR = "M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6 4.6 17.4";
-
 const AboutParticleShape = ({
-  title = "Any shape, in particles",
-  description = "The shape comes from the 3D library. Any model there can turn into a cloud like this one.",
-  note = "Reduced motion keeps it still.",
-  hint = "Move across it",
-  touchHint = "Drag across it",
-  primaryButton = { text: "Start a project", href: "#contact" },
+  title = "Extruded 3D Brand Model",
+  description = "We engineer dynamic 3D visual identities and immersive digital environments that elevate brand presence.",
+  note = "Drag or scroll to rotate and inspect the custom 3D Mad Parrot model.",
+  hint = "Scroll & drag to rotate 3D logo",
+  touchHint = "Drag to rotate 3D logo",
+  primaryButton = { text: "Start Your Campaign", href: "#contact" },
   ariaLabel,
   className,
 }: AboutParticleShapeProps) => {
+  const kit = useKitMotion();
+  const reduce = useReducedMotion();
   const hintRef = useRef<HTMLParagraphElement>(null);
   const [touch, setTouch] = useState(false);
 
@@ -43,46 +46,46 @@ const AboutParticleShape = ({
   }, []);
 
   return (
-    <section data-drift="model" aria-label={ariaLabel ?? title} className={cn("relative h-svh min-h-[47.5rem] overflow-x-clip", className)}>
-      <div className="relative h-full">
-        <div className="relative mx-auto flex h-full w-[var(--container)] flex-col justify-between pt-[clamp(6rem,14svh,9rem)] pb-[clamp(1.875rem,4svh,2.5rem)] lg:pt-[50svh]">
-          <div className="flex items-start justify-between gap-[var(--gap)]">
-            {description && (
-              <div className="border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
-                <BlurReveal as="p" className="max-w-[18.75rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] lg:max-w-[22.5rem]">
-                  {description}
-                </BlurReveal>
-              </div>
-            )}
-            {note && (
-              <div className="hidden border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:block lg:p-8">
-                <BlurReveal as="p" delay={0.1} className="max-w-[14.375rem] text-balance text-right text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">
-                  {note}
-                </BlurReveal>
-              </div>
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground min-h-[80svh] flex flex-col justify-center", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+          <p className="text-[length:var(--text-label)] text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">3D Interactive</p>
+          <IndentTitle text={title} className="text-[length:var(--text-h1)] lg:col-span-9 lg:col-start-4" />
+        </div>
+        <motion.div aria-hidden="true" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: kit.slow, ease: kit.ease }} className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border" />
+        
+        <div className="mt-[clamp(2rem,4vw,4rem)] grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-[var(--gap)] items-end">
+          <div className="lg:col-span-5 min-h-[16rem] flex flex-col justify-center items-center relative">
+            {hint && (
+              <p ref={hintRef} className="rounded-full border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-4 py-2 backdrop-blur-[12px] text-[length:var(--text-label)] tracking-[0.14em] text-muted-foreground uppercase transition-opacity duration-500">
+                {touch ? touchHint : hint}
+              </p>
             )}
           </div>
-          {hint && (
-            <p ref={hintRef} className="absolute left-1/2 top-[26svh] -translate-x-1/2 whitespace-nowrap border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] px-3.5 py-2 backdrop-blur-[14px] text-[length:var(--text-label)] uppercase tracking-[0.2em] text-muted-foreground transition-opacity duration-[var(--dur-base)]">
-              {touch ? touchHint : hint}
-            </p>
-          )}
-          <div className="flex flex-col-reverse gap-[clamp(1.5rem,3vw,3rem)] border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:flex-row lg:items-end lg:justify-between lg:p-8">
+          
+          <div className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7">
+            {description && (
+              <BlurReveal as="p" className="text-balance text-[length:var(--text-h3)] leading-[1.25] font-normal">
+                {description}
+              </BlurReveal>
+            )}
+            {note && (
+              <BlurReveal as="p" delay={0.1} className="text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                {note}
+              </BlurReveal>
+            )}
             {primaryButton && (
-              <BlurReveal delay={0.1} className="flex gap-1.5">
-                <a href={primaryButton.href} className="btn-primary flex-1 lg:flex-none">
-                  <p className="btn-label">{primaryButton.text}</p>
-                </a>
-                <a href={primaryButton.href} aria-label={primaryButton.text} className="btn-primary btn-star">
-                  <svg viewBox="0 0 22 22" aria-hidden="true">
-                    <path d={STAR} stroke="currentColor" strokeWidth="1.4" fill="none" />
-                  </svg>
+              <BlurReveal delay={0.2} className="pt-2">
+                <a href={primaryButton.href} className="btn-arrow">
+                  <p>{primaryButton.text}</p>
+                  <div aria-hidden="true" className="btn-arrow-dot">
+                    <svg viewBox="0 0 14 14" className="size-3.5">
+                      <path d="M 2 7 L 12 7 M 7 2 L 12 7 L 7 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
                 </a>
               </BlurReveal>
             )}
-            <BlurReveal as="h2" delay={0.2} className="max-w-[12ch] text-balance text-[length:var(--text-h1)] lg:text-right">
-              {title}
-            </BlurReveal>
           </div>
         </div>
       </div>

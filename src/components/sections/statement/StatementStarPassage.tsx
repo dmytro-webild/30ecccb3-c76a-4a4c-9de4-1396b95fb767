@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import IndentTitle from "@/components/kit/IndentTitle";
 import BlurReveal from "@/components/kit/BlurReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -11,13 +12,23 @@ type StatementStarPassageProps = {
   className?: string;
 };
 
-const StatementStarPassage = ({ label = "In transit", title = "Between one shape and the next, everything is in motion", ariaLabel, className }: StatementStarPassageProps) => (
-  <section data-drift="stars" aria-label={ariaLabel ?? title} className={cn("relative flex min-h-[90svh] items-end py-[var(--section-space)]", className)}>
-    <div className="mx-auto flex w-[var(--container)] flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:flex-row lg:items-end lg:justify-between lg:p-8">
-      {label && <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{label}</p>}
-      <BlurReveal as="h2" delay={0.1} className="max-w-[18ch] text-balance text-[length:var(--text-h2)] lg:text-right">
-        {title}
-      </BlurReveal>
+const StatementStarPassage = ({
+  label = "Agency Ethos",
+  title = "Fearless creative direction backed by high-converting strategic execution.",
+  ariaLabel,
+  className,
+}: StatementStarPassageProps) => (
+  <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <div className="mx-auto w-[var(--container)]">
+      <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+        {label && (
+          <BlurReveal as="p" className="text-[length:var(--text-label)] text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">
+            {label}
+          </BlurReveal>
+        )}
+        <IndentTitle text={title} className="text-[length:var(--text-h1)] leading-[1.05] tracking-[-0.025em] lg:col-span-9 lg:col-start-4" />
+      </div>
+      <div className="mt-[clamp(2rem,4vw,3.5rem)] h-px bg-border" />
     </div>
   </section>
 );

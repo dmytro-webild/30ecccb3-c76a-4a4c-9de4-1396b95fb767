@@ -63,16 +63,19 @@ export default function FooterDrift({
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
-  const [scale, setScale] = useState(1);
-  const mark = "MAD PARROT";
+  const [fontSizePx, setFontSizePx] = useState<number | null>(null);
+  const mark = (brand || "MAD PARROT").toUpperCase();
 
   useLayoutEffect(() => {
     const box = boxRef.current;
     const text = measureRef.current;
     if (!box || !text) return;
     const fit = () => {
-      const width = text.scrollWidth;
-      if (width > 0) setScale(box.clientWidth / width);
+      const boxWidth = box.clientWidth;
+      const textWidth = text.getBoundingClientRect().width || text.scrollWidth;
+      if (boxWidth > 0 && textWidth > 0) {
+        setFontSizePx((boxWidth / textWidth) * 99.5);
+      }
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -139,10 +142,16 @@ export default function FooterDrift({
         </div>
 
         <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-[clamp(1.5rem,4vw,3rem)] w-[var(--container)] min-w-0">
-          <p ref={measureRef} className="invisible absolute left-0 top-0 w-max whitespace-pre font-[family-name:var(--font-wordmark)] text-[length:var(--text-display)] font-semibold leading-none tracking-[-0.07em]">
+          <p
+            ref={measureRef}
+            className="invisible absolute left-0 top-0 w-max whitespace-pre font-[family-name:var(--font-wordmark)] text-[100px] font-semibold leading-none tracking-[-0.04em] pointer-events-none select-none"
+          >
             {mark}
           </p>
-          <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="h-[0.78em] overflow-hidden">
+          <div
+            style={{ fontSize: fontSizePx ? `${fontSizePx}px` : "var(--text-wordmark)" }}
+            className="h-[0.88em] overflow-hidden flex items-end"
+          >
             <motion.p
               initial={reduce ? false : { y: "0.3em" }}
               whileInView={{ y: "0em" }}

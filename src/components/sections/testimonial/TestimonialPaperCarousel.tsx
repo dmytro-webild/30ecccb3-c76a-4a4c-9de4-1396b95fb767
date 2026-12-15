@@ -1,153 +1,135 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePreloadImages } from "@/components/kit/kitMotion";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { motion, useMotionValue, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import IndentTitle from "@/components/kit/IndentTitle";
-import { useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import NudgeHeader from "@/components/kit/NudgeHeader";
 import Media from "@/components/kit/Media";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-type Testimonial = { quote: string; name: string; role?: string; imageSrc?: string; imageAlt?: string };
+type TestimonialItem = {
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 type TestimonialPaperCarouselProps = {
   tag?: string;
   title?: string;
   description?: string;
-  items?: Testimonial[];
+  cardLabel?: string;
+  items?: TestimonialItem[];
   ariaLabel?: string;
   className?: string;
 };
 
-const TestimonialPaperCarousel = ({
+export default function TestimonialPaperCarousel({
   tag = "Client Stories",
   title = "What our partners say",
   description,
-  items = [
-    {
-      quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
-      name: "Siddharth Malhotra",
-      role: "Producer, Horizon Films",
-      imageSrc: "https://img.b2bpic.net/free-photo/spotlight-portrait-golden-hour_23-2151915108.jpg?_wi=1",
-      imageAlt: "Film producer portrait",
-    },
-    {
-      quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
-      name: "Aria Vance",
-      role: "CMO, Velo Global",
-      imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-attractive-young-woman-isolated_273609-36080.jpg?_wi=1",
-      imageAlt: "Marketing Director portrait",
-    },
-    {
-      quote: "From social media activation to press publicity, Mad Parrot turned our launch into a nationwide trending event.",
-      name: "Karan Johar",
-      role: "Managing Director, Studio X",
-      imageSrc: "https://img.b2bpic.net/free-photo/asianindian-business-man-handsome-man-using-smart-phone-yellow-wall_231208-2664.jpg?_wi=1",
-      imageAlt: "Studio Director portrait",
-    },
-    {
-      quote: "Incredible speed, stunning visual identity, and flawless publicity management. Mad Parrot is top tier.",
-      name: "Maya Sterling",
-      role: "Founder, Apex Creative",
-      imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-african-american-man-wearing-sunglasses_23-2148932874.jpg?_wi=1",
-      imageAlt: "Creative Founder portrait",
-    },
-  ],
+  cardLabel = "Endorsement",
+  items = [],
   ariaLabel,
-  className,
-}: TestimonialPaperCarouselProps) => {
-  const kit = useKitMotion();
+  className = "",
+}: TestimonialPaperCarouselProps) {
   const reduce = useReducedMotion();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", duration: reduce ? 0 : 30 });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 30 });
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "150%");
-  const [current, setCurrent] = useState(0);
-  const progress = useMotionValue(items.length > 1 ? 0 : 1);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
 
   const sync = useCallback(() => {
     if (!emblaApi) return;
-    setCurrent(emblaApi.selectedScrollSnap());
+    setCanPrev(emblaApi.canScrollPrev());
+    setCanNext(emblaApi.canScrollNext());
   }, [emblaApi]);
-
-  const track = useCallback(() => {
-    if (!emblaApi) return;
-    progress.set(items.length > 1 ? Math.min(1, Math.max(0, emblaApi.scrollProgress())) : 1);
-  }, [emblaApi, progress, items.length]);
 
   useEffect(() => {
     if (!emblaApi) return;
     sync();
-    track();
-    emblaApi.on("select", sync).on("reInit", sync).on("scroll", track).on("reInit", track);
+    emblaApi.on("select", sync).on("reInit", sync);
     return () => {
-      emblaApi.off("select", sync).off("reInit", sync).off("scroll", track).off("reInit", track);
+      emblaApi.off("select", sync).off("reInit", sync);
     };
-  }, [emblaApi, sync, track]);
+  }, [emblaApi, sync]);
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={`relative overflow-x-clip py-[var(--section-space)] text-foreground ${className}`}>
       <div className="mx-auto w-[var(--container)]">
-        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
-          {tag && <p className="text-[length:var(--text-label)] text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">{tag}</p>}
-          <IndentTitle text={title} className="text-[length:var(--text-h1)] lg:col-span-5 lg:col-start-4" />
-          {description && <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:self-end">{description}</p>}
-        </div>
-        <motion.div aria-hidden="true" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: kit.slow, ease: kit.ease }} className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border" />
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
-          <div className="flex items-center justify-between gap-6 lg:col-span-3 lg:flex-col lg:items-start lg:justify-between">
-            <div className="flex whitespace-nowrap text-[length:var(--text-label)] tabular-nums">
-              <p aria-hidden="true">{pad(current + 1)}</p>
-              <p aria-hidden="true" className="whitespace-pre text-muted-foreground">{` / ${pad(items.length)}`}</p>
-            </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <button type="button" aria-label="Previous testimonial" disabled={current === 0} onClick={() => emblaApi?.scrollPrev()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
-                <ArrowLeft className="size-4" strokeWidth={1.4} />
-              </button>
-              <button type="button" aria-label="Next testimonial" disabled={current >= items.length - 1} onClick={() => emblaApi?.scrollNext()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
-                <ArrowRight className="size-4" strokeWidth={1.4} />
-              </button>
-            </div>
-          </div>
-          <div className="min-w-0 lg:col-span-9 lg:col-start-4">
-            <div ref={emblaRef} className="cursor-grab overflow-hidden active:cursor-grabbing">
-              <div className="flex">
-                {items.map((item, index) => (
-                  <figure key={index} className="flex min-w-0 shrink-0 grow-0 basis-full flex-col gap-8 pr-[var(--gap)]">
-                    <motion.blockquote
-                      initial={false}
-                      animate={reduce || current === index ? { opacity: 1, y: 0 } : { opacity: 0.25, y: 12 }}
-                      transition={{ duration: kit.slow, ease: kit.ease }}
-                      className="max-w-[46rem] text-balance text-[length:var(--text-h2)] leading-[1.12] tracking-[-0.025em] [overflow-wrap:anywhere] font-normal"
-                    >
-                      {`“${item.quote}”`}
-                    </motion.blockquote>
-                    <figcaption className="flex items-center gap-4 border-t border-border pt-4">
-                      {item.imageSrc && (
-                        <div className="relative size-11 shrink-0 overflow-hidden rounded-full border border-border">
-                          <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-                        </div>
+        <NudgeHeader note={tag} title={title} description={description} />
+        <div ref={emblaRef} className="mt-[clamp(2.5rem,5vw,4.5rem)] -mx-[1rem] cursor-grab overflow-hidden px-[1rem] py-[1rem] active:cursor-grabbing">
+          <div className="-ml-[var(--gap)] flex touch-pan-y">
+            {items.map((item, index) => {
+              const tilt = index % 2 === 0 ? -1.5 : 1.5;
+              return (
+                <div key={index} className="min-w-0 shrink-0 grow-0 basis-[min(26rem,88%)] pl-[var(--gap)]">
+                  <motion.div
+                    initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: tilt + (tilt < 0 ? -8 : 8) }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: tilt }}
+                    viewport={{ once: true, margin: "" }}
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 16, delay: (index % 4) * 0.06 }}
+                    className="flex h-full flex-col rounded-[var(--radius-card)] bg-card p-[1.5rem] shadow-lg border border-border text-foreground"
+                  >
+                    {cardLabel && <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.4] text-muted-foreground">{cardLabel}</p>}
+                    <div aria-hidden="true" className="mt-[0.625rem] h-px w-full bg-border" />
+                    <div className="mt-[0.875rem] flex grow gap-[1rem]">
+                      {item.imageSrc ? (
+                        <Media
+                          src={item.imageSrc}
+                          alt={item.imageAlt ?? item.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-[3rem] shrink-0 rounded-full object-cover"
+                        />
+                      ) : (
+                        <div aria-hidden="true" className="size-[3rem] shrink-0 rounded-full bg-secondary" />
                       )}
-                      <div className="flex min-w-0 flex-col gap-0.5">
-                        <p className="text-[length:var(--text-body)] font-medium [overflow-wrap:anywhere]">{item.name}</p>
-                        {item.role && <p className="text-[length:var(--text-label)] text-muted-foreground [overflow-wrap:anywhere]">{item.role}</p>}
+                      <div className="flex min-w-0 grow flex-col">
+                        <p className="font-semibold text-[length:var(--text-body)] leading-[1.3] text-foreground">{item.name}</p>
+                        {(item.role || item.company) && (
+                          <p className="mt-[0.25rem] truncate font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground">
+                            {item.role || item.company}
+                          </p>
+                        )}
+                        <p className="mt-[0.75rem] grow text-[length:var(--text-body-lg)] leading-[1.4] text-balance [overflow-wrap:break-word] text-foreground">{item.quote}</p>
+                        <div className="mt-[1rem] flex w-fit items-center gap-[0.4rem] border border-border bg-secondary text-secondary-foreground px-[0.6rem] py-[0.3rem] rounded-full">
+                          <Star aria-hidden="true" className="size-[0.875rem] fill-current" />
+                          <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] leading-none uppercase">Verified Client</p>
+                        </div>
                       </div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-            <div aria-hidden="true" className="relative mt-10 h-px bg-border">
-              <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-foreground will-change-transform" />
-            </div>
+                    </div>
+                  </motion.div>
+                </div>
+              );
+            })}
           </div>
+        </div>
+        <div className={`mt-[0.5rem] flex justify-end gap-[0.5rem] ${!canPrev && !canNext ? "hidden" : ""}`}>
+          <button
+            type="button"
+            aria-label="Previous comments"
+            disabled={!canPrev}
+            onClick={() => emblaApi?.scrollPrev()}
+            className="flex size-[2.75rem] cursor-pointer items-center justify-center bg-primary text-primary-foreground transition-opacity duration-300 disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <ArrowLeft aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next comments"
+            disabled={!canNext}
+            onClick={() => emblaApi?.scrollNext()}
+            className="flex size-[2.75rem] cursor-pointer items-center justify-center bg-primary text-primary-foreground transition-opacity duration-300 disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <ArrowRight aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />
+          </button>
         </div>
       </div>
     </section>
   );
-};
-
-export default TestimonialPaperCarousel;
+}

@@ -1,87 +1,174 @@
-import FitText from "@/components/kit/FitText";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import NudgeFrame from "@/components/kit/NudgeFrame";
+
+type FooterLink = { text: string; href?: string };
+type FooterColumn = { title: string; links: FooterLink[] };
 
 type FooterDriftProps = {
   brand?: string;
   note?: string;
-  columns?: { title: string; links: { text: string; href: string }[] }[];
+  columns?: FooterColumn[];
+  city?: string;
+  timeZone?: string;
   copyright?: string;
+  backToTop?: string;
+  ariaLabel?: string;
   className?: string;
+};
+
+const RULER = Array.from({ length: 30 }, (_, i) => i);
+
+const defaultColumns: FooterColumn[] = [
+  {
+    title: "Agency",
+    links: [
+      { text: "Overview", href: "#home" },
+      { text: "Our Approach", href: "#stars" },
+      { text: "Capabilities", href: "#services" },
+      { text: "Selected Works", href: "#model" },
+    ],
+  },
+  {
+    title: "Results",
+    links: [
+      { text: "Data & Metrics", href: "#galaxy" },
+      { text: "Client Stories", href: "#testimonial" },
+      { text: "Start a Brief", href: "#contact" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { text: "Get in Touch", href: "#contact" },
+      { text: "Twitter", href: "https://twitter.com" },
+      { text: "LinkedIn", href: "https://linkedin.com" },
+    ],
+  },
+];
+
+const formatTime = (timeZone?: string) => {
+  try {
+    return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit", timeZone }).format(new Date());
+  } catch {
+    return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }).format(new Date());
+  }
 };
 
 export default function FooterDrift({
   brand = "Mad Parrot",
   note = "High-impact creative agency delivering digital transformation, bold branding, and conversion-focused interactive design.",
-  columns = [
-    {
-      title: "Agency",
-      links: [
-        { text: "Overview", href: "#home" },
-        { text: "Our Approach", href: "#stars" },
-        { text: "Capabilities", href: "#services" },
-        { text: "Selected Works", href: "#model" },
-      ],
-    },
-    {
-      title: "Results",
-      links: [
-        { text: "Data & Metrics", href: "#galaxy" },
-        { text: "Client Stories", href: "#testimonial" },
-        { text: "Start a Brief", href: "#contact" },
-      ],
-    },
-    {
-      title: "Connect",
-      links: [
-        { text: "Get in Touch", href: "#contact" },
-        { text: "Twitter", href: "https://twitter.com" },
-        { text: "LinkedIn", href: "https://linkedin.com" },
-      ],
-    },
-  ],
+  columns = defaultColumns,
+  city = "Global Studio",
+  timeZone,
   copyright = "© 2026 Mad Parrot. All rights reserved.",
-  className,
+  backToTop = "Back to top",
+  ariaLabel,
+  className = "",
 }: FooterDriftProps) {
+  const reduce = useReducedMotion();
+  const { ease, base, slow } = useKitMotion();
+  const footerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    const measure = () => setHeight(el.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const tick = () => setTime(formatTime(timeZone));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [timeZone]);
+
+  const rise = (delay: number) => ({
+    initial: false as const,
+    animate: { opacity: 1, y: "0rem" },
+    transition: reduce ? { duration: 0 } : { duration: base, ease, delay },
+  });
+
   return (
-    <footer aria-label="Footer" className={`relative isolate overflow-clip text-foreground ${className ?? ""}`}>
-      <div className="mx-auto w-[var(--container)]">
-        <div className="h-px bg-border" />
-        <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-10 pt-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-12">
-          <div className="col-span-2 grid content-start gap-4 lg:col-span-5">
-            <a href="#home" className="flex w-fit items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 text-[var(--accent)]">
-                <path
-                  fill="currentColor"
-                  fillRule="evenodd"
-                  d="M 12.44 2.00 L 13.40 2.00 L 14.83 2.50 L 16.30 3.31 L 16.90 3.94 L 19.56 4.39 L 21.03 5.25 L 22.00 6.20 L 22.00 6.42 L 18.74 6.42 L 20.07 6.56 L 19.79 7.15 L 19.20 7.60 L 19.43 8.91 L 19.33 11.16 L 18.23 13.78 L 16.80 15.45 L 14.83 16.67 L 12.67 17.26 L 10.23 17.12 L 8.07 16.31 L 3.84 22.00 L 2.00 18.57 L 12.44 10.22 Z M 15.70 3.94 L 14.97 4.53 L 14.60 5.25 L 14.60 6.79 L 15.10 7.15 L 15.56 7.01 L 16.16 6.42 L 16.53 5.48 L 16.44 4.17 L 16.16 3.94 Z"
-                />
-              </svg>
-              <p className="font-semibold text-foreground tracking-tight">{brand}</p>
-            </a>
-            {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-small)] leading-[1.35] text-muted-foreground">{note}</p>}
+    <section
+      aria-label={ariaLabel ?? "Footer"}
+      style={{ height: height ? `${height}px` : "auto" }}
+      className={`relative w-full ${className}`}
+    >
+      <div className={height ? "fixed inset-x-0 bottom-0 z-0" : "relative"}>
+        <footer ref={footerRef} data-tone="deep" className="relative w-full overflow-hidden bg-background pb-[clamp(1.25rem,2.5vw,2rem)] text-foreground">
+          <div aria-hidden="true" className="relative h-[2.5rem] overflow-hidden border-b border-border">
+            <div className="absolute inset-x-0 top-0 h-[0.7rem] bg-[linear-gradient(to_right,color-mix(in_srgb,var(--foreground)_40%,transparent)_1px,transparent_1px)] bg-[length:3.125rem_100%]" />
+            <div className="absolute inset-x-0 top-0 h-[1.1rem] bg-[linear-gradient(to_right,color-mix(in_srgb,var(--foreground)_40%,transparent)_1px,transparent_1px)] bg-[length:6.25rem_100%]" />
+            {RULER.map((n) => (
+              <p key={n} style={{ left: `${n * 6.25}rem` }} className="absolute top-[1.35rem] -translate-x-1/2 font-[family-name:var(--font-label)] text-[length:calc(var(--text-small)*0.6)] leading-none text-[color-mix(in_srgb,var(--foreground)_40%,transparent)]">
+                {n * 100}
+              </p>
+            ))}
           </div>
-          {columns.map((col) => (
-            <div key={col.title} className="grid content-start gap-4 lg:col-span-2">
-              <h3 className="font-sans text-[length:var(--text-label)] normal-case tracking-normal text-muted-foreground">{col.title}</h3>
-              <ul className="grid gap-1.5">
-                {col.links.map((link) => (
-                  <li key={link.text}>
-                    <a href={link.href} className="text-[length:var(--text-small)] transition-opacity duration-300 hover:opacity-60">
-                      {link.text}
-                    </a>
-                  </li>
+
+          <div className="mx-auto mt-[clamp(3rem,7vw,6rem)] flex w-[var(--container)] flex-col gap-[clamp(3rem,6vw,5rem)]">
+            <div className="flex flex-col gap-[clamp(2.5rem,5vw,4rem)] lg:flex-row lg:items-start lg:justify-between lg:gap-[var(--gap)]">
+              <div className="min-w-0 max-w-md flex flex-col gap-4">
+                <NudgeFrame tone="secondary" className="inline-block px-[clamp(0.6rem,1.6vw,1.5rem)] py-[clamp(0.4rem,1vw,1rem)]">
+                  <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                    <motion.p
+                      variants={{ hidden: { y: "105%" }, shown: { y: "0%" } }}
+                      transition={reduce ? { duration: 0 } : { duration: slow, ease, delay: 0.15 }}
+                      style={{ fontSize: `min(12vw, ${(78 / Math.max(Array.from(brand).length, 6)).toFixed(2)}vw)` }}
+                      className="whitespace-nowrap font-[family-name:var(--font-heading)] font-bold uppercase leading-[1]"
+                    >
+                      {brand}
+                    </motion.p>
+                  </div>
+                </NudgeFrame>
+                {note && <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase text-muted-foreground leading-[1.4]">{note}</p>}
+              </div>
+
+              <div className="flex flex-wrap gap-x-[clamp(3rem,6vw,6rem)] gap-y-[2.5rem]">
+                {columns.map((column, index) => (
+                  <motion.div key={`${column.title}-${index}`} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-[1rem]">
+                    <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] text-muted-foreground">{column.title}</p>
+                    <ul className="flex flex-col gap-[0.4rem]">
+                      {column.links.map((link, i) => (
+                        <li key={`${link.text}-${i}`}>
+                          <a href={link.href ?? "#"} className="whitespace-nowrap text-[length:var(--text-body-lg)] leading-[1.35] transition-opacity duration-300 hover:opacity-60">
+                            {link.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 ))}
-              </ul>
+              </div>
             </div>
-          ))}
-        </div>
-        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] h-px bg-border" />
-        {copyright && <p className="relative z-10 py-5 text-[length:var(--text-label)] text-muted-foreground">{copyright}</p>}
+
+            <motion.div {...rise(0.2)} className="flex flex-col gap-[1rem] border-t border-border pt-[clamp(1.25rem,2vw,1.75rem)] lg:flex-row lg:items-center lg:justify-between">
+              <p aria-hidden="true" className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] tabular-nums text-muted-foreground">
+                {city} {time}
+              </p>
+              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] text-muted-foreground">{copyright}</p>
+              {backToTop && (
+                <a href="#" className="btn-link self-start lg:self-auto">
+                  <p>{backToTop}</p>
+                  <svg viewBox="0 0 12 12" aria-hidden="true" className="size-[0.7rem]" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <path d="M 6 11 L 6 1 M 1 6 L 6 1 L 11 6" />
+                  </svg>
+                </a>
+              )}
+            </motion.div>
+          </div>
+        </footer>
       </div>
-      <FitText
-        lines={["MAD PARROT", "360° CREATIVE"]}
-        className="mx-auto w-[var(--container)] pb-[calc(var(--gutter)*0.4)]"
-        lineClassName="facet-wordmark -mt-[0.14em] pt-[0.14em] font-black leading-[0.78] tracking-[-0.01em]"
-      />
-    </footer>
+    </section>
   );
 }

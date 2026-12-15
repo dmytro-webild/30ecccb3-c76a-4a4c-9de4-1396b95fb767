@@ -35,7 +35,6 @@ const defaultColumns: FooterColumn[] = [
     title: "Results",
     links: [
       { text: "Data & Metrics", href: "#galaxy" },
-      { text: "Client Stories", href: "#testimonial" },
       { text: "Start a Brief", href: "#contact" },
     ],
   },

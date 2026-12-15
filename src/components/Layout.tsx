@@ -73,7 +73,7 @@ export default function Layout() {
                   href: "/#galaxy"
                 },
                 {
-                  text: "Client Stories",
+                  text: "Work & Results",
                   href: "/work"
                 },
                 {

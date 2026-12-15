@@ -4,7 +4,6 @@ import StatementStarPassage from "@/components/sections/statement/StatementStarP
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
-import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
 import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 
@@ -114,37 +113,6 @@ export default function HomePage() {
             {
               value: "99.4%",
               label: "CLIENT RETENTION"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial">
-        <TestimonialPaperCarousel
-          tag="CLIENT ENDORSEMENTS"
-          title="TRUSTED BY LEADING BRANDS & STUDIOS"
-          description="What producers, marketing leaders, and founders say about working with Mad Parrot."
-          items={[
-            {
-              quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
-              name: "Siddharth Malhotra",
-              role: "Producer, Horizon Films",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-handsome-fashion-stylish-hipster-businessman-model-dressed-elegant-brown-suit-sitting-near-dark-studio_158538-11301.jpg",
-              imageAlt: "portrait of handsome fashion stylish hipster businessman model dressed in elegant brown suit sitting near dark in studio"
-            },
-            {
-              quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
-              name: "Aria Vance",
-              role: "CMO, Velo Global",
-              imageSrc: "https://img.b2bpic.net/free-photo/women-career-education-people-concept-portrait-smart-attractive-woman-sitting-floor-lean-wall-as-relaxing-have-break-after-courses-holding-mobile-phone-smiling-happy_197531-22171.jpg",
-              imageAlt: "Women career, education and people concept. Portrait of smart attractive woman sitting on floor and lean wall as relaxin"
-            },
-            {
-              quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
-              name: "Ali KhAN",
-              role: "Managing Director, Studio X",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
-              imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."
             }
           ]}
         />

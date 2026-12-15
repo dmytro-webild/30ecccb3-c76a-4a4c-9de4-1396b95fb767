@@ -61,7 +61,7 @@ export default function MadParrotLogo() {
 
     const bMat = new THREE.MeshPhysicalMaterial({
       name: "accent",
-      color: new THREE.Color("#ec7fb5"),
+      color: new THREE.Color("#DB95D2"),
       roughness: 0.18,
       metalness: 0.1,
       clearcoat: 0.7,

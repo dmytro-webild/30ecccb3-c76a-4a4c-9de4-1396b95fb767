@@ -73,6 +73,10 @@ export default function Layout() {
                   href: "/#galaxy"
                 },
                 {
+                  text: "Global Network",
+                  href: "/#globe"
+                },
+                {
                   text: "Work & Results",
                   href: "/work"
                 },

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import MakroTitle from "@/components/kit/MakroTitle";
-import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
+import BlurReveal from "@/components/kit/BlurReveal";
+import StarButton from "@/components/kit/StarButton";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -16,17 +15,14 @@ type StatementStarPassageProps = {
   className?: string;
 };
 
-const partners = [
+const defaultPartners = [
   "SONY MUSIC",
   "ROYAL SHAKESPEAR COMPANY",
   "UNIVERSAL MUSIC",
   "NETFLIX",
   "APEX MEDIA",
   "SMC LIVING",
-  "",
 ];
-
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 
 export default function StatementStarPassage({
   label = "OUR APPROACH",
@@ -35,59 +31,58 @@ export default function StatementStarPassage({
   ariaLabel,
   className = "",
 }: StatementStarPassageProps) {
-  const reduce = useReducedMotion();
-
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 48 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={spring}
-          className="flex flex-col gap-10 rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.5rem,4vw,3.5rem)] text-card-foreground shadow-sm"
-        >
-          <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-8">
+    <section
+      data-drift="stars"
+      aria-label={ariaLabel ?? title}
+      className={cn("relative py-[var(--section-space)] text-foreground overflow-x-clip", className)}
+    >
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-4">
+        {/* Main Glass Panel Container */}
+        <div className="flex flex-col gap-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             {label && (
-              <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.12em] text-foreground lg:col-span-4 lg:pt-2">
-                <MadParrotIcon className="size-4 text-primary shrink-0" />
-                <span>02 {label}</span>
-              </div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                {label}
+              </p>
             )}
-            <div className="flex flex-col gap-6 lg:col-span-8">
-              <MakroTitle
-                tag="h2"
-                text={title}
-                className="text-balance text-[length:var(--text-h1)] leading-[1.1] uppercase tracking-[-0.03em] text-foreground font-light"
-              />
-              {description && (
-                <p className="max-w-[42rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
-                  {description}
-                </p>
-              )}
-              <div className="pt-2">
-                <a href="#contact" className="btn-primary btn-lg inline-flex">
-                  START A BRIEF
-                </a>
-              </div>
-            </div>
+            <BlurReveal
+              as="h2"
+              words={title}
+              delay={0.05}
+              className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light leading-[1.1] uppercase"
+            />
           </div>
 
-          <div className="h-px w-full bg-border" />
+          {description && (
+            <BlurReveal
+              as="p"
+              delay={0.15}
+              className="max-w-[36rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground lg:ml-auto"
+            >
+              {description}
+            </BlurReveal>
+          )}
 
-          <div className="flex flex-col gap-4">
-            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+          <div className="flex justify-end pt-2">
+            <StarButton text="START A BRIEF" href="#contact" />
+          </div>
+
+          {/* Trusted Partners Rule */}
+          <div className="flex flex-col gap-3 border-t border-border pt-6 mt-2">
+            <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.15em] text-muted-foreground">
               TRUSTED BY CREATIVE LEADERS & STUDIOS
             </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[length:var(--text-small)] font-medium uppercase tracking-[0.15em] text-foreground/80">
-              {partners.map((partner, i) => (
-                <span key={`${partner}-${i}`} className="transition-colors hover:text-foreground">
-                  {partner}
-                </span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[length:var(--text-small)] text-foreground/80">
+              {defaultPartners.map((partner, i) => (
+                <div key={`${partner}-${i}`} className="flex items-center gap-6">
+                  {i > 0 && <span aria-hidden="true" className="text-muted-foreground/40">·</span>}
+                  <span className="whitespace-nowrap uppercase">{partner}</span>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

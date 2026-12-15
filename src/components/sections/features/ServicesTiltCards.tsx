@@ -4,14 +4,16 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
-import Media from "@/components/kit/Media";
+import IndentTitle from "@/components/kit/IndentTitle";
+import BlurReveal from "@/components/kit/BlurReveal";
+import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type ServiceItem = {
   title: string;
   description?: string;
+  deliverables?: string[];
   imageSrc?: string;
   imageAlt?: string;
   href?: string;
@@ -31,29 +33,33 @@ const defaultServices: ServiceItem[] = [
   {
     title: "BRANDING & VISUAL IDENTITY",
     description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
-    imageSrc: "https://img.b2bpic.net/free-photo/qwerty-word-gradient-corporate-visiting-cards_23-2148500435.jpg",
-    imageAlt: "Qwerty word and gradient corporate visiting cards",
+    deliverables: ["BRAND POSITIONING", "VISUAL SYSTEMS", "CUSTOM TYPOGRAPHY", "BRAND GUIDELINES"],
+    imageSrc: "https://img.b2bpic.net/free-photo/essential-elements-fashion-design-studio_23-2150414758.jpg",
+    imageAlt: "Essential elements for fashion design in studio",
     href: "#contact",
   },
   {
     title: "PUBLICITY & FILM PR",
     description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
-    imageSrc: "https://img.b2bpic.net/free-photo/couple-posing-looking-each-other-new-chinese-year_23-2148357385.jpg",
-    imageAlt: "Couple posing looking at each other for new chinese year",
+    deliverables: ["PRESS LAUNCHES", "RED-CARPET MEDIA", "FILM ROLLOUTS", "MEDIA RELATIONS"],
+    imageSrc: "https://img.b2bpic.net/free-photo/separated-objective-camera_140725-8073.jpg",
+    imageAlt: "Separated objective of camera",
     href: "#contact",
   },
   {
     title: "COMMERCIAL & BRAND FILMS",
     description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
-    imageSrc: "https://img.b2bpic.net/free-photo/man-filming-with-professional-camera_23-2149066314.jpg",
-    imageAlt: "Man filming with a professional camera",
+    deliverables: ["COMMERCIAL PRODUCTION", "NARRATIVE DIRECTION", "POST-PRODUCTION", "COLOR GRADING"],
+    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-woman-holding-plate_23-2149628631.jpg",
+    imageAlt: "High angle woman holding plate",
     href: "#contact",
   },
   {
     title: "CREATIVE & SHORT-FORM",
     description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
-    imageSrc: "https://img.b2bpic.net/free-photo/skilled-filmmakers-editing-footage_482257-121471.jpg",
-    imageAlt: "Skilled filmmakers editing footage",
+    deliverables: ["SHORT-FORM REELS", "SOCIAL ACTIVATIONS", "CREATIVE DIRECTION", "MOTION GRAPHICS"],
+    imageSrc: "https://img.b2bpic.net/free-photo/freelance-designer-works-photo-editing-project-remote-office_482257-116472.jpg",
+    imageAlt: "Freelance designer works on a photo editing project in a remote office",
     href: "#contact",
   },
 ];
@@ -79,35 +85,63 @@ const StackedCard = ({ item, index, total, progress, linkText }: CardProps) => {
     <li className="sticky [perspective:1600px]" style={{ top: `calc(clamp(4.5rem, 10svh, 7rem) + ${index * PEEK}px)` }}>
       <motion.article
         style={still ? undefined : { scale, rotateX }}
-        className="kit-card relative grid w-full origin-top grid-cols-1 gap-4 p-4 will-change-transform lg:h-[min(72svh,36rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:p-6"
+        className="group kit-card relative grid w-full origin-top grid-cols-1 gap-y-[clamp(1.25rem,3vw,2rem)] overflow-hidden rounded-[var(--radius-card)] p-[clamp(0.75rem,1.2vw,1rem)] will-change-transform lg:grid-cols-12 lg:gap-x-[var(--gap)] shadow-sm"
       >
-        <div className="kit-card relative aspect-[16/10] overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:h-full">
-          {item.imageSrc && (
-            <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-          )}
-        </div>
-        <div className="flex min-w-0 flex-col justify-between gap-6 p-2 lg:p-4">
-          <p aria-hidden="true" className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium">
-            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-          </p>
-          <div className="flex flex-col items-start gap-4">
-            <h3 className="text-balance text-[length:var(--text-h2)] font-medium leading-[1.1] tracking-[var(--heading-tracking)] text-foreground uppercase">{item.title}</h3>
-            {item.description && (
-              <p className="max-w-[28rem] text-pretty text-[length:var(--text-body)] leading-relaxed text-muted-foreground">{item.description}</p>
-            )}
-            <a href={item.href ?? "#contact"} className="btn-secondary mt-2 inline-flex h-11 items-center justify-center rounded-[var(--radius-button)] px-5 text-[length:var(--text-small)]">
-              {linkText}
-            </a>
+        {item.imageSrc && (
+          <ImageScrollParallax
+            imageSrc={item.imageSrc}
+            imageAlt={item.imageAlt ?? item.title}
+            strength={0.12 + (index % 3) * 0.04}
+            className="aspect-[4/3] rounded-[var(--radius-image)] lg:col-span-7 lg:aspect-[3/2] lg:max-h-[min(62svh,36rem)]"
+          />
+        )}
+        <div className={cn("flex min-w-0 flex-col justify-between gap-[clamp(1.5rem,4vw,2.5rem)] px-[clamp(0.25rem,1vw,0.75rem)] pb-[clamp(0.25rem,1vw,0.75rem)] lg:py-[clamp(0.5rem,1.4vw,1.25rem)] lg:px-[clamp(0.5rem,1.6vw,1.5rem)]", item.imageSrc ? "lg:col-span-5" : "lg:col-span-12")}>
+          <div className="flex items-baseline justify-between gap-4 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] pb-[0.9rem] text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
+            <p aria-hidden="true">[ CAPABILITY 0{index + 1} ]</p>
+            <p aria-hidden="true">0{index + 1} / 0{total}</p>
+          </div>
+          <div className="flex flex-col gap-[clamp(0.75rem,1.6vw,1.25rem)]">
+            <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+              <h3 className="text-balance text-[length:var(--text-h2)] font-normal leading-[1] uppercase tracking-[-0.025em] text-foreground">
+                {item.title}
+              </h3>
+            </div>
+            <BlurReveal delay={0.1} className="flex flex-col items-start gap-4">
+              {item.description && (
+                <p className="max-w-[26rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                  {item.description}
+                </p>
+              )}
+
+              {item.deliverables && item.deliverables.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {item.deliverables.map((d, dIdx) => (
+                    <span key={`${d}-${dIdx}`} className="rounded-full border border-[color-mix(in_srgb,var(--foreground)_15%,transparent)] bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] px-3 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-wider text-foreground/80">
+                      {d}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {item.href && (
+                <a href={item.href} className="btn-link mt-2">
+                  <span>{linkText}</span>
+                  <svg viewBox="0 0 12 12" aria-hidden="true" className="size-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    <path d="M1 11L11 1M11 1H3M11 1V9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+              )}
+            </BlurReveal>
           </div>
         </div>
-        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 rounded-[inherit] bg-black" />}
+        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />}
       </motion.article>
     </li>
   );
 };
 
 export default function ServicesTiltCards({
-  tag = "SERVICES",
+  tag = "CAPABILITIES",
   title = "MAD PARROT CAPABILITIES",
   description = "Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses.",
   items = defaultServices,
@@ -115,24 +149,37 @@ export default function ServicesTiltCards({
   ariaLabel,
   className = "",
 }: ServicesTiltCardsProps) {
+  const reduce = useReducedMotion();
   const listRef = useRef<HTMLUListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.0005 });
   const serviceList = items.length > 0 ? items : defaultServices;
 
   return (
-    <section id="services" data-scene aria-label={ariaLabel ?? tag ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)]", className)}>
+    <section id="services" aria-label={ariaLabel ?? tag ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <div className="flex flex-col gap-4 text-left">
+        <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
           {tag && (
-            <div className="flex items-center gap-2">
-              <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
-              <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium">{tag}</p>
-            </div>
+            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">
+              [ 03 / {tag} ]
+            </p>
           )}
-          <TwoToneSweepTitle title={title} muted={description} className="text-[length:var(--text-h1)] font-medium leading-[1.08] tracking-[var(--heading-tracking)] uppercase" />
+          <IndentTitle text={title} className="text-[length:var(--text-h1)] uppercase font-normal leading-[1] tracking-[-0.025em] lg:col-span-5 lg:col-start-4" />
+          {description && (
+            <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:self-end">
+              {description}
+            </p>
+          )}
         </div>
-        <ul ref={listRef} className="mt-[clamp(2.5rem,4vw,4rem)] flex flex-col gap-[10svh]">
+        <motion.div
+          aria-hidden="true"
+          initial={reduce ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-[clamp(1.5rem,3vw,3rem)] h-px origin-left bg-border"
+        />
+        <ul ref={listRef} className="mt-[clamp(1.5rem,3vw,3rem)] flex flex-col gap-[12svh]">
           {serviceList.map((item, index) => (
             <StackedCard key={index} item={item} index={index} total={serviceList.length} progress={progress} linkText={linkText} />
           ))}

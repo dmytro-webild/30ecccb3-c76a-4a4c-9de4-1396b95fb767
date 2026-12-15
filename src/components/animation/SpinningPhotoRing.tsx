@@ -4,16 +4,13 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { Observer } from "gsap/Observer";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useFullBleed } from "@/components/kit/useFullBleed";
 
-gsap.registerPlugin(Draggable, InertiaPlugin, Observer);
+gsap.registerPlugin(Draggable, InertiaPlugin);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const PANEL_COUNT = 12;
 
 export interface RingItem {
   title?: string;
@@ -60,15 +57,12 @@ const DEFAULT_ITEMS: RingItem[] = [
   },
 ];
 
-const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRingProps) => {
+export default function SpinningPhotoRing({ items = DEFAULT_ITEMS, className }: SpinningPhotoRingProps) {
   const bleedRef = useRef<HTMLDivElement>(null);
   useFullBleed(bleedRef);
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  const panels = Array.from({ length: PANEL_COUNT }, (_, index) => {
-    const offset = Math.floor(index / 2) * 3 + (index % 2 === 0 ? 0 : 2);
-    return Array.from({ length: index % 2 === 0 ? 2 : 1 }, (_, itemIndex) => items[(offset + itemIndex) % items.length]);
-  });
+  const displayItems = items.length >= 6 ? items : [...items, ...items].slice(0, 6);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -80,9 +74,8 @@ const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRi
 
     const create = () =>
       gsap.context(() => {
-        const radius = Math.min(window.innerWidth * 0.45, 520);
+        const radius = Math.min(window.innerWidth * 0.42, 500);
         const panelEls = Array.from(wrap.children) as HTMLElement[];
-        const content = wrap.querySelectorAll("[data-content]");
         const proxy = document.createElement("div");
         const wrapProgress = gsap.utils.wrap(0, 1);
         const dragDistance = window.innerWidth * 2.5;
@@ -93,7 +86,7 @@ const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRi
         const spin = gsap.fromTo(
           panelEls,
           { rotationY: (index) => (index * 360) / panelEls.length },
-          { rotationY: "-=360", duration: 32, ease: "none", repeat: -1 }
+          { rotationY: "-=360", duration: 48, ease: "none", repeat: -1 }
         );
         spin.progress(1000);
 
@@ -103,7 +96,6 @@ const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRi
           inertia: true,
           allowNativeTouchScrolling: true,
           onPress() {
-            gsap.to(content, { clipPath: "inset(4%)", duration: 0.3, ease: "power4.out", overwrite: "auto" });
             gsap.killTweensOf(spin);
             spin.timeScale(0);
             startProgress = spin.progress();
@@ -115,36 +107,19 @@ const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRi
             spin.progress(wrapProgress(startProgress + (this.startX - this.x) / dragDistance));
           },
           onRelease() {
-            if (!this.tween || !this.tween.isActive()) gsap.to(spin, { timeScale: 1, duration: 0.1 });
-            gsap.to(content, { clipPath: "inset(0%)", duration: 0.5, ease: "power4.out", overwrite: "auto" });
+            if (!this.tween || !this.tween.isActive()) {
+              gsap.to(spin, { timeScale: 1, duration: 0.6, ease: "power2.out" });
+            }
           },
           onThrowComplete() {
-            gsap.to(spin, { timeScale: 1, duration: 0.1 });
+            gsap.to(spin, { timeScale: 1, duration: 0.6, ease: "power2.out" });
           },
         });
 
-        gsap.set(wrap, { rotation: 3 });
-
-        const observer = Observer.create({
-          target: window,
-          type: "wheel,scroll,touch",
-          onChangeY: (self) => {
-            const velocity = gsap.utils.clamp(-40, 40, self.velocityY * 0.004);
-            spin.timeScale(velocity);
-            const settle = { value: velocity };
-            gsap.to(settle, {
-              value: velocity < 0 ? -1 : 1,
-              duration: 1.2,
-              onUpdate: () => {
-                spin.timeScale(settle.value);
-              },
-            });
-          },
-        });
+        gsap.set(wrap, { rotationX: 0, rotationY: 0 });
 
         return () => {
           draggable.kill();
-          observer.kill();
         };
       }, wrap);
 
@@ -165,45 +140,59 @@ const SpinningPhotoRing = ({ items = DEFAULT_ITEMS, className }: SpinningPhotoRi
       window.removeEventListener("resize", onResize);
       ctx?.revert();
     };
-  }, [items.length]);
+  }, [displayItems.length]);
 
   return (
-    <div ref={bleedRef} className={cn("relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] flex min-h-[70vh] w-[calc(100vw-var(--sbw,0px))] max-w-none items-center justify-center overflow-hidden py-12", className)}>
+    <div
+      ref={bleedRef}
+      className={cn(
+        "relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] flex min-h-[44vh] md:min-h-[52vh] w-[calc(100vw-var(--sbw,0px))] max-w-none items-center justify-center overflow-hidden py-4 md:py-8",
+        className
+      )}
+    >
       <div
         ref={wrapRef}
-        className="relative z-1 mx-auto flex h-[42vw] max-h-[500px] min-h-[320px] w-[80vw] max-w-[900px] items-center justify-center text-[1vw] perspective-[80vw] transform-3d cursor-grab active:cursor-grabbing"
+        className="relative z-1 mx-auto flex h-[320px] md:h-[380px] w-[90vw] max-w-[850px] items-center justify-center perspective-[1200px] transform-3d cursor-grab active:cursor-grabbing select-none"
       >
-        {panels.map((panel, index) => (
+        {displayItems.map((item, index) => (
           <div
             key={index}
-            className={cn("absolute z-0 flex h-[28em] min-h-[260px] w-[14em] min-w-[150px] flex-none flex-col items-stretch gap-4", index % 2 === 0 ? "justify-between" : "justify-center")}
+            className="absolute z-0 flex h-[240px] md:h-[300px] w-[180px] md:w-[230px] flex-none flex-col items-stretch select-none"
           >
-            {panel.map((item, itemIndex) => (
-              <div key={itemIndex} data-content className="group relative aspect-[4/5] w-full overflow-hidden border border-white/20 bg-black/40 backdrop-blur-md shadow-2xl transition-transform duration-300">
-                {item.videoSrc ? (
-                  <video src={item.videoSrc} className="absolute inset-0 h-full w-full object-cover" autoPlay loop muted playsInline />
-                ) : (
-                  <img src={item.imageSrc} alt={item.title || "Mad Parrot Project"} draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div data-content className="group relative size-full overflow-hidden border border-border/60 bg-card/40 backdrop-blur-md transition-all duration-500">
+              {item.videoSrc ? (
+                <video
+                  src={item.videoSrc}
+                  className="absolute inset-0 h-full w-full object-cover pointer-events-none select-none"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+              ) : (
+                <img
+                  src={item.imageSrc}
+                  alt={item.title || "Mad Parrot Project"}
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full object-cover pointer-events-none select-none transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/20 to-transparent p-3.5 flex flex-col justify-end pointer-events-none">
+                {item.category && (
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold mb-1">
+                    {item.category}
+                  </span>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-3 flex flex-col justify-end">
-                  {item.category && (
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#DB95D2] font-semibold">
-                      {item.category}
-                    </span>
-                  )}
-                  {item.title && (
-                    <h4 className="font-sans text-xs md:text-sm font-semibold uppercase tracking-wider text-white line-clamp-2">
-                      {item.title}
-                    </h4>
-                  )}
-                </div>
+                {item.title && (
+                  <h3 className="font-sans text-[length:var(--text-small)] font-light uppercase tracking-tight text-foreground leading-snug line-clamp-2">
+                    {item.title}
+                  </h3>
+                )}
               </div>
-            ))}
+            </div>
           </div>
         ))}
       </div>
     </div>
   );
-};
-
-export default SpinningPhotoRing;
+}

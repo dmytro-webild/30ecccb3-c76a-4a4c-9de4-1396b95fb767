@@ -36,8 +36,8 @@ export default function AboutParticleShape({
   note = "With sharp creative direction and meticulous attention to detail, we ensure every campaign feels intentional, distinctive, and unmistakably premium.",
   primaryButton = { text: "START YOUR CAMPAIGN", href: "#contact" },
   skills = defaultSkills,
-  imageSrc = "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&w=1000",
-  imageAlt = "Sketches and creative media gear on a desk",
+  imageSrc = "https://img.b2bpic.net/free-photo/light-bulb-notebook-near-technologies_23-2147823716.jpg",
+  imageAlt = "Light bulb on notebook near technologies",
   ariaLabel,
   className = "",
 }: AboutParticleShapeProps) {

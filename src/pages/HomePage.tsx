@@ -22,7 +22,7 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
           title=""
-          subtitle="360° CREATIVE DIRECTION & PRODUCTION"
+          subtitle="01 / CREATIVE STUDIO — 360° CREATIVE CONSULTANCY"
           description="Mad Parrot is a high-impact creative agency, devoted to the craft of visual storytelling. From brand films and film PR to short-form contents, we create visuals that feel considered, composed, and authentic — cinema-grade production, shaped with precision and delivered with intent."
           primaryButton={{
             text: "START A BRIEF",
@@ -100,7 +100,7 @@ export default function HomePage() {
           description="We measure success through expanded audience reach, press coverage, and conversion-focused growth."
           items={[
             {
-              value: "250+",
+              value: "100+",
               label: "360° CAMPAIGNS DELIVERED"
             },
             {

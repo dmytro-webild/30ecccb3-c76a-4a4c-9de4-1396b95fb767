@@ -1,90 +1,228 @@
-import { motion, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useCoverNext } from "@/components/kit/sectionNeighbour";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import NudgeFrame from "@/components/kit/NudgeFrame";
+
+type Cta = { text: string; href?: string };
 
 type HeroDriftProps = {
+  note?: string;
   title?: string;
+  notes?: string[];
+  status?: string;
   description?: string;
+  primaryButton?: Cta;
   tags?: string[];
-  primaryButton?: { text: string; href: string };
-  secondaryButton?: { text: string; href: string };
+  timeZone?: string;
   introDelay?: number;
+  ariaLabel?: string;
   className?: string;
 };
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const NOTE_SLOTS = [
+  { tone: "bg-muted text-foreground", place: "left-[-1.5rem] top-[-2.6rem] origin-bottom-left", tilt: 7 },
+  { tone: "bg-secondary text-secondary-foreground", place: "right-[-1.5rem] top-[-2.4rem] origin-bottom-right", tilt: -4 },
+];
+
+const TAG_SLOTS = [
+  { tone: "bg-secondary text-secondary-foreground", place: "left-[6%] top-[62%]", tilt: 5, arrow: "right" as const },
+  { tone: "bg-card border border-border text-foreground", place: "right-[20%] top-[55%]", tilt: -12, arrow: "left" as const },
+];
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+const formatTime = (timeZone?: string) => {
+  try {
+    return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit", timeZone }).format(new Date());
+  } catch {
+    return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }).format(new Date());
+  }
+};
+
+const Pointer = ({ tone, flip }: { tone: string; flip: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={`size-[1.6rem] ${flip ? "-scale-x-100" : ""}`}>
+    <path d="M2 2l20 8-8 4-4 8z" className={tone} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+  </svg>
+);
 
 export default function HeroDrift({
+  note = "Creative Studio",
   title = "Mad Parrot: 360° Creative Solutions",
+  notes = ["Strategic Brand Architecture", "Publicity & Film PR Rollouts"],
+  status = "Active & Accepting Projects",
   description = "High-impact Branding, Publicity, Film PR, and Social Media campaigns engineered to transform brands.",
-  tags = ["Brand Architecture", "Publicity & Film PR", "Social & Campaigns", "360° Creative"],
   primaryButton = { text: "Start a Brief", href: "#contact" },
-  secondaryButton,
+  tags = ["Brand Architecture", "Publicity & Film PR"],
+  timeZone,
   introDelay = 0,
-  className,
+  ariaLabel,
+  className = "",
 }: HeroDriftProps) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  useCoverNext(ref);
+  const reduce = !!useReducedMotion();
+  const live = !reduce;
+  const { ease, base } = useKitMotion();
+  const [time, setTime] = useState("");
+  const chars = Array.from(description);
+  const typeStart = introDelay + 0.9;
+  const [typed, setTyped] = useState(live ? 0 : chars.length);
 
-  const fade = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay: introDelay + 0.3 + i * 0.1, ease: EASE },
-        };
+  useEffect(() => {
+    const tick = () => setTime(formatTime(timeZone));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [timeZone]);
+
+  useEffect(() => {
+    if (!live) {
+      setTyped(chars.length);
+      return;
+    }
+    let count = 0;
+    let interval = 0;
+    const begin = window.setTimeout(() => {
+      interval = window.setInterval(() => {
+        count += 1;
+        setTyped(count);
+        if (count >= chars.length) window.clearInterval(interval);
+      }, 40);
+    }, typeStart * 1000);
+    return () => {
+      window.clearTimeout(begin);
+      window.clearInterval(interval);
+    };
+  }, [live, chars.length, typeStart]);
+
+  const { scrollYProgress: hold } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const stageScale = useTransform(hold, (v) => (live ? 1 - clamp01(v) * 0.06 : 1));
+  const shade = useTransform(hold, (v) => (live ? clamp01(v) * 0.35 : 0));
+
+  const rise = (delay: number) =>
+    live ? { initial: { opacity: 0, y: "1rem" }, animate: { opacity: 1, y: "0rem" }, transition: { duration: base, ease, delay } } : {};
+
+  const pop = (delay: number, tilt: number) =>
+    live
+      ? {
+          initial: { scale: 0.6, rotate: tilt + 8, opacity: 0 },
+          animate: { scale: 1, rotate: tilt, opacity: 1 },
+          transition: { type: "spring" as const, stiffness: 420, damping: 16, delay, opacity: { duration: 0.15, delay } },
+        }
+      : { style: { rotate: tilt } };
+
+  const size = `min(var(--text-display), ${(118 / Math.max(Array.from(title).length, 6)).toFixed(2)}vw)`;
+  const words = description.split(" ");
+  const wordStarts = words.map((_, index) => words.slice(0, index).reduce((sum, word) => sum + Array.from(word).length + 1, 0));
 
   return (
-    <section aria-label="Introduction" className={`relative isolate flex min-h-svh flex-col overflow-clip text-foreground lg:h-svh lg:min-h-[35rem] ${className ?? ""}`}>
-      <div className="pointer-events-none relative z-[5] mx-auto flex w-[var(--container)] flex-1 flex-col pb-[clamp(1.5rem,4vh,2.5rem)] pt-[5.5rem] lg:pt-[clamp(5.5rem,13vh,7.5rem)]">
-        <div className="flex flex-1 flex-col gap-y-8 lg:grid lg:grid-cols-12 lg:gap-x-[var(--gap)] lg:gap-y-0">
-          <div className="lg:col-span-6 lg:row-start-1 lg:self-center">
-            <MaskedLineReveal
-              text={title}
-              tag="h1"
-              delay={introDelay}
-              stagger={0.08}
-              duration={1.0}
-              ease={EASE}
-              className="pointer-events-auto text-balance text-[length:var(--text-h1)] leading-[0.95] tracking-[-0.035em] font-normal"
-            />
-            <div className="pointer-events-auto mt-[clamp(1.5rem,5vh,3rem)] flex flex-wrap items-center gap-4">
-              {primaryButton && (
-                <motion.a {...fade(0)} href={primaryButton.href} className="btn-arrow pointer-events-auto">
-                  <p>{primaryButton.text}</p>
-                  <div aria-hidden="true" className="btn-arrow-dot">
-                    <svg viewBox="0 0 14 14" className="size-3.5">
-                      <path d="M 2 7 L 12 7 M 7 2 L 12 7 L 7 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                </motion.a>
-              )}
-              {secondaryButton && (
-                <motion.a {...fade(0.1)} href={secondaryButton.href} className="btn-secondary pointer-events-auto">
-                  {secondaryButton.text}
-                </motion.a>
-              )}
-            </div>
-          </div>
-          <div className="relative min-h-[14rem] flex-1 lg:col-span-3 lg:col-start-7 lg:row-start-1 lg:min-h-0" />
-          {tags.length > 0 && (
-            <motion.div {...fade(1)} className="pointer-events-auto hidden justify-items-start gap-3 lg:grid lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:self-end lg:pb-[clamp(1rem,6vh,4rem)]">
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <span key={tag} className="whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--foreground)_22%,transparent)] px-4 py-1.5 text-[length:var(--text-small)] leading-[1.2] text-[color-mix(in_srgb,var(--foreground)_72%,transparent)]">
-                    {tag}
-                  </span>
-                ))}
+    <section ref={ref} aria-label={ariaLabel || "Hero section"} data-scene className={`${live ? "relative -mb-[100svh] h-[200svh]" : "relative h-svh"} ${className}`}>
+      <div className="sticky top-0 h-svh overflow-hidden bg-background">
+        <motion.div style={{ scale: stageScale }} className="relative h-full w-full will-change-transform">
+          <motion.p
+            aria-hidden="true"
+            {...rise(introDelay)}
+            className="absolute inset-x-0 top-[calc(5.5rem+clamp(1rem,3svh,1.5rem))] text-center font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-none tabular-nums text-muted-foreground"
+          >
+            {time || " "}
+          </motion.p>
+
+          {tags.slice(0, 2).map((tag, i) => (
+            <motion.div key={`${tag}-${i}`} {...pop(introDelay + 0.55 + i * 0.06, TAG_SLOTS[i].tilt)} className={`absolute z-[2] hidden lg:block ${TAG_SLOTS[i].place}`}>
+              <div className={`flex items-start ${TAG_SLOTS[i].arrow === "left" ? "flex-row-reverse" : ""}`}>
+                <p className={`whitespace-nowrap rounded-full border-2 border-foreground px-[1.4rem] py-[0.65rem] font-[family-name:var(--font-label)] text-[length:var(--text-small)] font-medium uppercase leading-none ${TAG_SLOTS[i].tone}`}>
+                  {tag}
+                </p>
+                <div className={`-mt-[1.2rem] text-foreground ${TAG_SLOTS[i].arrow === "left" ? "-mr-[0.4rem]" : "-ml-[0.4rem]"}`}>
+                  <Pointer tone={i === 0 ? "fill-secondary" : "fill-card"} flip={TAG_SLOTS[i].arrow === "left"} />
+                </div>
               </div>
             </motion.div>
-          )}
-        </div>
-        {description && (
-          <motion.div {...fade(2)} className="pointer-events-auto mt-8 border-t border-[color-mix(in_srgb,var(--foreground)_13%,transparent)] pt-6 lg:mt-[clamp(1.5rem,4vh,3rem)] lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-[var(--gap)]">
-            <p className="max-w-[42rem] text-balance text-[length:var(--text-h3)] leading-[1.25] text-[color-mix(in_srgb,var(--foreground)_62%,transparent)] lg:col-span-8">
-              {description}
-            </p>
-          </motion.div>
-        )}
+          ))}
+
+          <div className="relative z-[3] mx-auto flex h-full w-[var(--container)] flex-col items-center justify-center pt-[5.5rem] text-center">
+            {note && (
+              <motion.div {...rise(introDelay + 0.1)} className="mb-[clamp(0.75rem,1.5vw,1rem)] flex flex-col items-center">
+                <motion.p
+                  initial={live ? { clipPath: "inset(0 100% 0 0)" } : false}
+                  animate={{ clipPath: "inset(0 0% 0 0)" }}
+                  transition={{ duration: base, ease, delay: introDelay + 0.2 }}
+                  className="font-[family-name:var(--font-script,var(--font-heading))] text-[length:var(--text-h3)] leading-[1.1] -rotate-[3deg] text-foreground"
+                >
+                  {note}
+                </motion.p>
+                <svg viewBox="0 0 80 10" aria-hidden="true" className="h-[0.6rem] w-[4.5rem]" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+                  <motion.path d="M2 5 Q20 1 40 5 T78 5" initial={live ? { pathLength: 0 } : false} animate={{ pathLength: 1 }} transition={{ duration: base * 0.6, ease, delay: introDelay + 0.5 }} />
+                  <motion.path d="M4 7 Q22 3 42 7 T76 7" initial={live ? { pathLength: 0 } : false} animate={{ pathLength: 1 }} transition={{ duration: base * 0.6, ease, delay: introDelay + 0.6 }} />
+                </svg>
+              </motion.div>
+            )}
+
+            <div className="relative max-w-full">
+              {notes.slice(0, 2).map((item, i) => (
+                <motion.p
+                  key={`${item}-${i}`}
+                  {...pop(introDelay + 0.45 + i * 0.06, NOTE_SLOTS[i].tilt)}
+                  className={`absolute z-[1] hidden max-w-[16rem] px-[1rem] py-[0.6rem] text-left font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.3] text-foreground border border-border lg:block ${NOTE_SLOTS[i].tone} ${NOTE_SLOTS[i].place}`}
+                >
+                  {item}
+                </motion.p>
+              ))}
+              <NudgeFrame tone="secondary" delay={live ? introDelay : 0} className="px-[clamp(0.6rem,2.4vw,2.25rem)] py-[clamp(0.4rem,1.2vw,1.25rem)]">
+                <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                  <motion.h1
+                    initial={live ? { y: "105%" } : false}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: base, ease, delay: introDelay + 0.3 }}
+                    style={{ fontSize: size }}
+                    className="whitespace-nowrap font-[family-name:var(--font-heading)] uppercase leading-[1] text-foreground"
+                  >
+                    {title}
+                  </motion.h1>
+                </div>
+              </NudgeFrame>
+            </div>
+
+            {status && (
+              <motion.div {...rise(introDelay + 0.6)} className="mt-[clamp(1rem,2vw,1.5rem)] flex items-center gap-[0.6rem]">
+                <div aria-hidden="true" className="size-[0.85rem] shrink-0 rounded-full bg-foreground" />
+                <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.2] text-muted-foreground">{status}</p>
+              </motion.div>
+            )}
+
+            {description && (
+              <div className="mt-[clamp(1.5rem,4svh,3rem)] max-w-[34rem] text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.02em] text-foreground">
+                <p className="sr-only">{description}</p>
+                {words.map((word, i) => {
+                  const start = wordStarts[i];
+                  const visible = Array.from(word).slice(0, Math.max(0, typed - start)).join("");
+                  const caret = live && typed < chars.length && typed >= start && typed <= start + Array.from(word).length;
+                  return (
+                    <div key={`${word}-${i}`} aria-hidden="true" className={`relative inline-block ${i < words.length - 1 ? "mr-[0.25em]" : ""}`}>
+                      <div className="invisible">{word}</div>
+                      <div className="absolute inset-0 flex whitespace-nowrap">
+                        {visible}
+                        {caret && <div className="ml-[0.05em] h-[1.05em] w-[2px] self-center bg-foreground" />}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {primaryButton && (
+              <motion.div {...rise(introDelay + 0.75)} className="mt-[clamp(1.5rem,4svh,2.75rem)]">
+                <a href={primaryButton.href ?? "#contact"} className="btn-primary min-h-[3.25rem] px-[2rem]">
+                  <p className="btn-label">{primaryButton.text}</p>
+                </a>
+              </motion.div>
+            )}
+          </div>
+        </motion.div>
+        {live && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 z-[8] bg-black" />}
       </div>
     </section>
   );

@@ -6,8 +6,6 @@ import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
 import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
-import ModelStage from "@/components/kit/ModelStage";
-import MadParrotLogo from "@/components/models/MadParrotLogo";
 import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 
 export default function HomePage() {
@@ -15,19 +13,13 @@ export default function HomePage() {
     <>
       <FacetGlowBackdrop />
 
-      <ModelStage
-        model={<MadParrotLogo />}
-        size={2.4}
-        autoRotate={6}
-      />
-
       <LoaderParticleCount
         brand="Mad Parrot"
-        label="360° Creative Engine Active"
+        label="Creative Studio Active"
         introDelay={1.4}
       />
 
-      <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home" data-model='[{"x":0.35,"ry":-20,"rx":8,"scale":1.1}]'>
+      <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
           title="Mad Parrot: 360° Creative Solutions"
           description="High-impact Branding, Publicity, Film PR, and Social Media campaigns engineered to transform brands."
@@ -45,14 +37,14 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="stars" data-webild-section="StatementStarPassage" data-webild-section-id="StatementStarPassage-1" data-section="stars" data-model='[{"x":0,"ry":0,"rx":5,"scale":1.25}]'>
+      <div id="stars" data-webild-section="StatementStarPassage" data-webild-section-id="StatementStarPassage-1" data-section="stars">
         <StatementStarPassage
           label="Agency Ethos"
           title="Fearless creative direction backed by high-converting strategic execution."
         />
       </div>
 
-      <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services" data-model='[{"x":-0.38,"ry":25,"rx":-10,"scale":1.0}]'>
+      <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services">
         <ServicesTiltCards
           tag="360° Creative Solutions"
           title="Capabilities engineered for brand leadership"
@@ -83,13 +75,12 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model" data-model='[{"x":0,"ry":-35,"rx":15,"scale":1.35}]'>
+      <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model">
         <AboutParticleShape
-          title="Extruded 3D Brand Model"
-          description="We engineer dynamic 3D visual identities and immersive digital environments that elevate brand presence."
-          note="Drag or scroll to rotate and inspect the custom 3D Mad Parrot model."
-          hint="Scroll & drag to rotate 3D logo"
-          touchHint="Drag to rotate 3D logo"
+          tag="Creative Direction"
+          title="Full-Spectrum Agency Architecture"
+          description="We engineer high-impact visual identities, film PR campaigns, and conversion-driven digital environments that define market leadership."
+          note="From strategic brand architecture to red-carpet press rollouts, Mad Parrot delivers end-to-end creative solutions tailored for modern culture."
           primaryButton={{
             text: "Start Your Campaign",
             href: "#contact"
@@ -97,7 +88,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="galaxy" data-webild-section="MetricsLiveReadout" data-webild-section-id="MetricsLiveReadout-1" data-section="galaxy" data-model='[{"x":0.35,"ry":30,"rx":-15,"scale":1.1}]'>
+      <div id="galaxy" data-webild-section="MetricsLiveReadout" data-webild-section-id="MetricsLiveReadout-1" data-section="galaxy">
         <MetricsLiveReadout
           title="Measurable creative impact"
           description="We measure success through expanded brand reach, viral audience engagement, and high revenue conversion."
@@ -122,7 +113,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial" data-model='[{"x":-0.35,"ry":-15,"rx":10,"scale":1.0}]'>
+      <div id="testimonial" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial">
         <TestimonialPaperCarousel
           tag="Client Stories"
           title="What our partners say"
@@ -159,7 +150,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact" data-model='[{"x":0.35,"ry":20,"rx":5,"scale":1.05}]'>
+      <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
         <ContactInlineField
           title="Let's build something iconic."
           namePlaceholder="Your Name / Studio"

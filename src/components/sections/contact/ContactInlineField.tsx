@@ -1,13 +1,10 @@
-import { useState, useId, type FormEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import IndentTitle from "@/components/kit/IndentTitle";
-import BlurReveal from "@/components/kit/BlurReveal";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import { useSiteForm } from "@/components/kit/submitForm";
+"use client";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import { motion, useReducedMotion } from "motion/react";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import NudgeHeader from "@/components/kit/NudgeHeader";
+import NudgeFrame from "@/components/kit/NudgeFrame";
+import { useSiteForm } from "@/components/kit/submitForm";
 
 type ContactInlineFieldProps = {
   title?: string;
@@ -18,100 +15,98 @@ type ContactInlineFieldProps = {
   errorText?: string;
   sendingText?: string;
   sendErrorText?: string;
-  onSubmit?: (data: { name: string; email: string }) => void;
   ariaLabel?: string;
   className?: string;
 };
 
-const ContactInlineField = ({
+export default function ContactInlineField({
   title = "Let's build something iconic.",
   namePlaceholder = "Your Name / Studio",
   emailPlaceholder = "Work Email",
   buttonText = "Send Brief",
   successText = "Thank you! Our creative team will be in touch within 24 hours.",
-  errorText = "Please enter a valid work email address.",
   sendingText = "Sending brief...",
   sendErrorText = "Unable to send brief. Please try again.",
-  onSubmit,
   ariaLabel,
-  className,
-}: ContactInlineFieldProps) => {
+  className = "",
+}: ContactInlineFieldProps) {
+  const reduce = !!useReducedMotion();
   const kit = useKitMotion();
-  const reduce = useReducedMotion();
-  const baseId = useId();
-  const [invalid, setInvalid] = useState(false);
-
-  const form = useSiteForm((fields) =>
-    onSubmit?.({ name: (fields.name ?? "").trim(), email: (fields.email ?? "").trim() })
-  );
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
-    const ok = /.+@.+\..+/.test(email);
-    setInvalid(!ok);
-    if (ok) form.onSubmit(event);
-    else event.preventDefault();
-  };
-
-  const inputClass =
-    "w-full border-0 bg-transparent p-0 text-[length:var(--text-body-lg)] text-foreground outline-none placeholder:text-muted-foreground";
+  const form = useSiteForm();
 
   return (
-    <section id="contact" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
-          <div className="flex flex-col gap-[clamp(1.5rem,3vw,3rem)] lg:col-span-8 lg:col-start-3 text-center">
-            <IndentTitle text={title} className="text-[length:var(--text-display)]" />
-            <motion.div aria-hidden="true" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: kit.slow, ease: kit.ease }} className="h-px origin-center bg-border" />
-            
-            <BlurReveal as="form" onSubmit={submit} className="flex flex-col gap-3 text-left">
-              {form.honeypot}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="kit-card flex flex-col gap-1.5 px-4 py-3.5 transition-[border-color] duration-300 focus-within:border-[color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-                  <label htmlFor={`${baseId}-name`} className="text-[length:var(--text-label)] text-muted-foreground">
-                    {namePlaceholder}
-                  </label>
-                  <input
-                    id={`${baseId}-name`}
-                    name="name"
-                    type="text"
-                    required
-                    placeholder={namePlaceholder}
-                    autoComplete="name"
-                    className={inputClass}
-                  />
-                </div>
+    <section aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] text-foreground ${className}`}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(3rem,5vw,5rem)] lg:grid-cols-2 lg:items-center">
+        <div className="flex flex-col">
+          <NudgeHeader title={title} note="Get in Touch" align="left" />
+          <motion.form
+            onSubmit={form.onSubmit}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "" }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
+            className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-x-[1rem] gap-y-[1.25rem] sm:grid-cols-2"
+          >
+            {form.honeypot}
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{namePlaceholder}</p>
+              <input
+                name="name"
+                type="text"
+                required
+                placeholder={namePlaceholder}
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px] border border-border"
+              />
+            </label>
 
-                <div className="kit-card flex flex-col gap-1.5 px-4 py-3.5 transition-[border-color] duration-300 focus-within:border-[color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-                  <label htmlFor={`${baseId}-email`} className="text-[length:var(--text-label)] text-muted-foreground">
-                    {emailPlaceholder}
-                  </label>
-                  <input
-                    id={`${baseId}-email`}
-                    name="email"
-                    type="email"
-                    required
-                    placeholder={emailPlaceholder}
-                    autoComplete="email"
-                    className={inputClass}
-                  />
-                </div>
-              </div>
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{emailPlaceholder}</p>
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder={emailPlaceholder}
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px] border border-border"
+              />
+            </label>
 
-              <div className="mt-4 flex flex-col items-center gap-4">
-                <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3rem] px-8 text-[length:var(--text-body)]">
-                  {form.sending ? sendingText : buttonText}
-                </button>
-                <p role="status" className="min-h-5 text-[length:var(--text-small)] text-muted-foreground">
-                  {invalid ? errorText : form.sent ? successText : form.failed ? sendErrorText : ""}
-                </p>
+            <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Message / Project Details</p>
+              <textarea
+                name="message"
+                rows={5}
+                required
+                placeholder="Tell us about your project requirements and goals..."
+                className="w-full resize-none rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px] border border-border"
+              />
+            </label>
+
+            <div className="flex flex-wrap items-center gap-[1rem] pt-[0.5rem] sm:col-span-2">
+              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary group gap-[0.75rem] px-[2rem]">
+                <p className="btn-label">{form.sending ? sendingText : form.failed ? (form.error ?? sendErrorText) : buttonText}</p>
+              </button>
+              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-secondary-foreground">{successText}</p>}
+            </div>
+          </motion.form>
+        </div>
+
+        <div className="flex flex-col items-center justify-center gap-[1.25rem]">
+          <NudgeFrame tone="foreground" delay={0.1} className="w-full p-[2rem]">
+            <div className="flex flex-col gap-6">
+              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase leading-[1] text-foreground">
+                Mad Parrot Creative Studio
+              </p>
+              <p className="font-[family-name:var(--font-label)] text-[length:var(--text-body)] text-muted-foreground uppercase leading-[1.4]">
+                Available for global brand architecture, publicity rollouts, film PR campaigns, and digital transformation.
+              </p>
+              <div className="flex items-center gap-3 pt-4 border-t border-border">
+                <div className="size-3 rounded-full bg-foreground" />
+                <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase text-muted-foreground">Accepting Q1/Q2 Projects</p>
               </div>
-            </BlurReveal>
-          </div>
+            </div>
+          </NudgeFrame>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactInlineField;
+}

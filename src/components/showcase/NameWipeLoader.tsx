@@ -52,8 +52,8 @@ const NameWipeLoader = ({ onComplete, className }: NameWipeLoaderProps) => {
 
   return (
     <div ref={ref} role="status" aria-label="Loading" className={cn("fixed inset-0 z-[100] overflow-clip pointer-events-none", className)}>
-      <div data-cover className="absolute inset-0 bg-[#DB95D2]" />
-      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#DB95D2] px-6 text-white">
+      <div data-cover className="absolute inset-0 bg-primary" />
+      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-primary px-6 text-white">
         <div className="overflow-hidden p-4">
           <div data-logo className="flex items-center justify-center gap-3 text-center">
             <MadParrotIcon className="h-10 w-10 text-white" />

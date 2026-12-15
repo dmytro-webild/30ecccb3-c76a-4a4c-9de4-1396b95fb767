@@ -59,9 +59,13 @@ export default function MadParrotLogo() {
       clearcoatRoughness: 0.1,
     });
 
+    const accentHex = (typeof window !== "undefined"
+      ? getComputedStyle(document.documentElement).getPropertyValue("--primary-cta").trim()
+      : "") || "#ec4899";
+
     const bMat = new THREE.MeshPhysicalMaterial({
       name: "accent",
-      color: new THREE.Color("#DB95D2"),
+      color: new THREE.Color(accentHex),
       roughness: 0.18,
       metalness: 0.1,
       clearcoat: 0.7,

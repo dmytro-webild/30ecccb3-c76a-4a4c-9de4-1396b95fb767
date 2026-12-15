@@ -8,11 +8,11 @@
 }
 
 :root {
-  --primary-cta: #DB95D2;
+  --primary-cta: #ec4899;
   --primary-cta-text: #ffffff;
   --secondary-cta: #ffffff;
-  --secondary-cta-text: #DB95D2;
-  --background-accent: #DB95D2;
+  --secondary-cta-text: #ec4899;
+  --background-accent: #ec4899;
 
   --background: #ffffff;
   --foreground: #0c0c0c;

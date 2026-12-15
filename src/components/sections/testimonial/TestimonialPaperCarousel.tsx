@@ -1,12 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { usePreloadImages } from "@/components/kit/kitMotion";
+import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
-import NudgeHeader from "@/components/kit/NudgeHeader";
+import type { EmblaCarouselType } from "embla-carousel";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import Media from "@/components/kit/Media";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type TestimonialItem = {
   quote: string;
@@ -21,114 +25,127 @@ type TestimonialPaperCarouselProps = {
   tag?: string;
   title?: string;
   description?: string;
-  cardLabel?: string;
   items?: TestimonialItem[];
   ariaLabel?: string;
   className?: string;
 };
 
+const defaultTestimonials: TestimonialItem[] = [
+  {
+    quote: "Mad Parrot delivered an extraordinary 360 rebranding and film PR campaign that exceeded every benchmark.",
+    name: "Siddharth Malhotra",
+    role: "Producer, Horizon Films",
+    imageSrc: "https://img.b2bpic.net/free-photo/photography-enthusiast-posing-photo-shooting-while-standing-production-studio-equipped-with-softboxes-spotlights-producer-standing-beside-professional-photo-equipment-with-arms-crossed_482257-47202.jpg",
+    imageAlt: "Photography enthusiast posing for photo shooting while standing in production studio equipped with softboxes and spotlig",
+  },
+  {
+    quote: "Their team combines fearless creative vision with conversion-driven strategic execution. The results speak for themselves.",
+    name: "Aria Vance",
+    role: "CMO, Velo Global",
+    imageSrc: "https://img.b2bpic.net/free-photo/successful-employee-with-white-shirt-black-suit_1139-296.jpg",
+    imageAlt: "Successful employee with white shirt and black suit",
+  },
+  {
+    quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
+    name: "Karan Johar",
+    role: "Managing Director, Studio X",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-black-suit-smiles-sitting-chair_23-2148401485.jpg",
+    imageAlt: "Man in black suit smiles and sitting on chair",
+  },
+];
+
 export default function TestimonialPaperCarousel({
-  tag = "Client Stories",
-  title = "What our partners say",
+  tag = "CLIENT ENDORSEMENTS",
+  title = "TRUSTED BY LEADING BRANDS & STUDIOS",
   description,
-  cardLabel = "Endorsement",
-  items = [],
+  items = defaultTestimonials,
   ariaLabel,
   className = "",
 }: TestimonialPaperCarouselProps) {
-  const reduce = useReducedMotion();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 30 });
-  const sectionRef = useRef<HTMLElement>(null);
-  usePreloadImages(sectionRef, "150%");
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 24 });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
 
-  const sync = useCallback(() => {
-    if (!emblaApi) return;
-    setCanPrev(emblaApi.canScrollPrev());
-    setCanNext(emblaApi.canScrollNext());
-  }, [emblaApi]);
+  const onSelect = useCallback((api: EmblaCarouselType) => {
+    setCanPrev(api.canScrollPrev());
+    setCanNext(api.canScrollNext());
+  }, []);
 
   useEffect(() => {
     if (!emblaApi) return;
-    sync();
-    emblaApi.on("select", sync).on("reInit", sync);
+    onSelect(emblaApi);
+    emblaApi.on("select", onSelect).on("reInit", onSelect);
     return () => {
-      emblaApi.off("select", sync).off("reInit", sync);
+      emblaApi.off("select", onSelect).off("reInit", onSelect);
     };
-  }, [emblaApi, sync]);
+  }, [emblaApi, onSelect]);
+
+  const testimonials = items.length > 0 ? items : defaultTestimonials;
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={`relative overflow-x-clip py-[var(--section-space)] text-foreground ${className}`}>
+    <section id="testimonial" aria-label={ariaLabel ?? tag ?? "Testimonials"} className={cn("relative py-[var(--section-space)]", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <NudgeHeader note={tag} title={title} description={description} />
-        <div ref={emblaRef} className="mt-[clamp(2.5rem,5vw,4.5rem)] -mx-[1rem] cursor-grab overflow-hidden px-[1rem] py-[1rem] active:cursor-grabbing">
-          <div className="-ml-[var(--gap)] flex touch-pan-y">
-            {items.map((item, index) => {
-              const tilt = index % 2 === 0 ? -1.5 : 1.5;
-              return (
-                <div key={index} className="min-w-0 shrink-0 grow-0 basis-[min(26rem,88%)] pl-[var(--gap)]">
-                  <motion.div
-                    initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: tilt + (tilt < 0 ? -8 : 8) }}
-                    whileInView={{ opacity: 1, scale: 1, rotate: tilt }}
-                    viewport={{ once: true, margin: "" }}
-                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 16, delay: (index % 4) * 0.06 }}
-                    className="flex h-full flex-col rounded-[var(--radius-card)] bg-card p-[1.5rem] shadow-lg border border-border text-foreground"
-                  >
-                    {cardLabel && <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.4] text-muted-foreground">{cardLabel}</p>}
-                    <div aria-hidden="true" className="mt-[0.625rem] h-px w-full bg-border" />
-                    <div className="mt-[0.875rem] flex grow gap-[1rem]">
-                      {item.imageSrc ? (
-                        <Media
-                          src={item.imageSrc}
-                          alt={item.imageAlt ?? item.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="size-[3rem] shrink-0 rounded-full object-cover"
-                        />
-                      ) : (
-                        <div aria-hidden="true" className="size-[3rem] shrink-0 rounded-full bg-secondary" />
+        <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col items-start">
+            {tag && (
+              <div className="flex items-center gap-2">
+                <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+                <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">{tag}</p>
+              </div>
+            )}
+            <TwoToneSweepTitle title={title} className="mt-4 text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium uppercase" />
+            {description && <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>}
+          </div>
+        </div>
+
+        <div ref={emblaRef} className="mt-[clamp(2.5rem,4vw,4rem)] overflow-hidden">
+          <div className="-ml-4 flex touch-pan-y">
+            {testimonials.map((item, i) => (
+              <div key={`${item.name}-${i}`} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 lg:basis-1/2 xl:basis-1/3">
+                <AppearOnScroll variant="fade" delay={i * 0.08} className="h-full">
+                  <div className="kit-card flex h-full min-h-[19rem] flex-col gap-6 p-6">
+                    <p className="text-[length:var(--text-body-lg)] leading-[1.45] text-foreground font-normal">&ldquo;{item.quote}&rdquo;</p>
+                    <div className="mt-auto flex items-center gap-3 pt-4">
+                      {item.imageSrc && (
+                        <div className="size-11 shrink-0 overflow-hidden rounded-full bg-foreground/5">
+                          <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} className="h-full w-full object-cover" />
+                        </div>
                       )}
-                      <div className="flex min-w-0 grow flex-col">
-                        <p className="font-semibold text-[length:var(--text-body)] leading-[1.3] text-foreground">{item.name}</p>
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <p className="text-[length:var(--text-small)] font-medium text-foreground truncate">{item.name}</p>
                         {(item.role || item.company) && (
-                          <p className="mt-[0.25rem] truncate font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground">
+                          <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground truncate">
                             {item.role || item.company}
                           </p>
                         )}
-                        <p className="mt-[0.75rem] grow text-[length:var(--text-body-lg)] leading-[1.4] text-balance [overflow-wrap:break-word] text-foreground">{item.quote}</p>
-                        <div className="mt-[1rem] flex w-fit items-center gap-[0.4rem] border border-border bg-secondary text-secondary-foreground px-[0.6rem] py-[0.3rem] rounded-full">
-                          <Star aria-hidden="true" className="size-[0.875rem] fill-current" />
-                          <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] leading-none uppercase">Verified Client</p>
-                        </div>
                       </div>
                     </div>
-                  </motion.div>
-                </div>
-              );
-            })}
+                  </div>
+                </AppearOnScroll>
+              </div>
+            ))}
           </div>
         </div>
-        <div className={`mt-[0.5rem] flex justify-end gap-[0.5rem] ${!canPrev && !canNext ? "hidden" : ""}`}>
-          <button
-            type="button"
-            aria-label="Previous comments"
-            disabled={!canPrev}
-            onClick={() => emblaApi?.scrollPrev()}
-            className="flex size-[2.75rem] cursor-pointer items-center justify-center bg-primary text-primary-foreground transition-opacity duration-300 disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ArrowLeft aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />
-          </button>
-          <button
-            type="button"
-            aria-label="Next comments"
-            disabled={!canNext}
-            onClick={() => emblaApi?.scrollNext()}
-            className="flex size-[2.75rem] cursor-pointer items-center justify-center bg-primary text-primary-foreground transition-opacity duration-300 disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ArrowRight aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />
-          </button>
-        </div>
+
+        {(canPrev || canNext) && (
+          <div className="mt-6 flex justify-end gap-2">
+            {[
+              { label: "Previous", Icon: ChevronLeft, onClick: () => emblaApi?.scrollPrev(), enabled: canPrev },
+              { label: "Next", Icon: ChevronRight, onClick: () => emblaApi?.scrollNext(), enabled: canNext },
+            ].map(({ label, Icon, onClick, enabled }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onClick={onClick}
+                disabled={!enabled}
+                className="kit-card grid size-10 cursor-pointer place-items-center rounded-full text-foreground transition-opacity duration-300 disabled:cursor-default disabled:opacity-40"
+              >
+                <Icon className="size-4" strokeWidth={1.75} aria-hidden />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

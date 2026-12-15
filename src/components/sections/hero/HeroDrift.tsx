@@ -3,7 +3,6 @@
 import BlurReveal from "@/components/kit/BlurReveal";
 import Media from "@/components/kit/Media";
 import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
-import SelfTypingHeadline from "@/components/animation/SelfTypingHeadline";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -49,22 +48,12 @@ export default function HeroDrift({
             </BlurReveal>
           )}
 
-          <div className="min-h-[2.5em] flex items-center">
-            <SelfTypingHeadline
-              as="h1"
-              phrases={
-                title.trim()
-                  ? [title]
-                  : [
-                      "MADE TO BE SEEN",
-                      "CINEMA-GRADE PRODUCTION",
-                      "INTENTIONAL STORYTELLING",
-                      "BOLD BRAND ARCHITECTURE"
-                    ]
-              }
-              className="text-[length:var(--text-display)] font-light uppercase leading-[1.05] tracking-tight text-foreground"
-            />
-          </div>
+          <BlurReveal
+            as="h1"
+            words={title.trim() || "MADE TO BE SEEN"}
+            delay={introDelay + 0.05}
+            className="text-balance text-[length:var(--text-display)] font-light uppercase leading-[1.05] tracking-tight text-foreground"
+          />
 
           {description && (
             <BlurReveal

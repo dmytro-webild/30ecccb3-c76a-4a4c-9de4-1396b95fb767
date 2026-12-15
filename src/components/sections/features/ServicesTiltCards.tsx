@@ -30,8 +30,8 @@ export type ServicesTiltCardsProps = {
 
 export default function ServicesTiltCards({
   tag = "CAPABILITIES",
-  title = "TURNING PHOTO RING CAPABILITIES",
-  description = "Drag or scroll to rotate through our portfolio of cinema-grade visuals, brand architecture, and campaign rollouts.",
+  title = "MAD PARROT CAPABILITIES",
+  description = "Drag horizontally to explore our portfolio of cinema-grade visuals, brand architecture, and campaign rollouts.",
   items = [],
   linkText = "START A BRIEF",
   ariaLabel,
@@ -91,8 +91,8 @@ export default function ServicesTiltCards({
         {/* 3D Turning Photo Ring Carousel */}
         <div className="kit-glass relative overflow-hidden">
           <SpinningPhotoRing items={ringItems} />
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none font-mono text-[11px] uppercase tracking-widest text-muted-foreground bg-background/80 px-4 py-1.5 border border-border rounded-full backdrop-blur-md">
-            ↔ Drag horizontally or scroll to rotate ring
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none font-mono text-[10px] uppercase tracking-widest text-muted-foreground bg-background/80 px-3.5 py-1 border border-border/80 backdrop-blur-md">
+            ↔ Drag to explore
           </div>
         </div>
 

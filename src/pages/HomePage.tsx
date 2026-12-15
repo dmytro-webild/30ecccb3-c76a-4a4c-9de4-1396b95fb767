@@ -44,7 +44,7 @@ export default function HomePage() {
         <ServicesTiltCards
           tag="SERVICES"
           title="MAD PARROT CAPABILITIES"
-          description="Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses."
+          description="Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses & individuals."
           items={[
             {
               title: "BRANDING & VISUAL IDENTITY",

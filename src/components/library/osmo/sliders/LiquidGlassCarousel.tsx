@@ -24,13 +24,13 @@ export interface LiquidGlassCarouselProps {
 }
 
 const defaultItems: LiquidGlassItem[] = [
-  { image: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Northbound", subtitle: "Fjord Route Field Guide" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Field Notes", subtitle: "Moving Weather Study" },
-  { image: "https://images.pexels.com/photos/35899861/pexels-photo-35899861.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Granite", subtitle: "Vertical Face Record" },
-  { image: "https://images.pexels.com/photos/6684785/pexels-photo-6684785.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Long Road", subtitle: "Horizon Line Journal" },
-  { image: "https://images.pexels.com/photos/18087454/pexels-photo-18087454.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Shoreline", subtitle: "Dusk Coast Editorial" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Whiteout", subtitle: "Summit Approach Set" },
-  { image: "https://images.pexels.com/photos/6388466/pexels-photo-6388466.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Still Water", subtitle: "Ridge Reflection" },
+  { image: "https://img.b2bpic.net/free-photo/foggy-summer-morning-mountains-carpathian-ukraine-europe-beauty-world_231208-8127.jpg", title: "Northbound", subtitle: "Fjord Route Field Guide" },
+  { image: "https://img.b2bpic.net/free-photo/long-shot-cliffed-coast-with-crystalline-water_23-2148229749.jpg", title: "Field Notes", subtitle: "Moving Weather Study" },
+  { image: "https://img.b2bpic.net/free-photo/high-view-empty-freeway_23-2148256003.jpg", title: "Granite", subtitle: "Vertical Face Record" },
+  { image: "https://img.b2bpic.net/free-photo/long-exposure-rock-coast-sea-thailand_1150-10770.jpg", title: "Long Road", subtitle: "Horizon Line Journal" },
+  { image: "https://img.b2bpic.net/free-photo/beautiful-winter-landscape_23-2151205837.jpg", title: "Shoreline", subtitle: "Dusk Coast Editorial" },
+  { image: "https://img.b2bpic.net/free-photo/brilliant-sunrise-overlooking-banana-river-towards-cape-canaveral-air-force-station_181624-20295.jpg", title: "Whiteout", subtitle: "Summit Approach Set" },
+  { image: "https://img.b2bpic.net/free-photo/view-farley-point-vertical-cliff-from-comans-track_181624-38755.jpg", title: "Still Water", subtitle: "Ridge Reflection" },
 ];
 
 const vertexShader = `

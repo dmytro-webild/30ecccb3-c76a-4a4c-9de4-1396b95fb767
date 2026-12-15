@@ -18,11 +18,11 @@ type NavbarDriftProps = {
 };
 
 const defaultNav: NavItem[] = [
-  { name: "ABOUT", href: "#model" },
-  { name: "SERVICES", href: "#services" },
-  { name: "WORK", href: "#services" },
-  { name: "IMPACT", href: "#galaxy" },
-  { name: "CONTACT", href: "#contact" },
+  { name: "IMPACT", href: "/#galaxy" },
+  { name: "ABOUT", href: "/about" },
+  { name: "SERVICES", href: "/services" },
+  { name: "WORK", href: "/work" },
+  { name: "CONTACT", href: "/contact" },
 ];
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
@@ -78,7 +78,7 @@ export default function NavbarDrift({
         }`}
       >
         <div className="flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
-          <a href="#home" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center gap-2.5">
+          <a href="/" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center gap-2.5">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.75rem] w-auto max-w-[40vw] object-contain" />
             ) : (

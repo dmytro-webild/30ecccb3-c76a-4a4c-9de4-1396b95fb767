@@ -10,29 +10,29 @@ export default function Layout() {
           brand="Mad Parrot"
           navItems={[
             {
-              name: "Home",
-              href: "#home"
+              name: "IMPACT",
+              href: "/#galaxy"
             },
             {
               name: "About",
-              href: "#model"
+              href: "/about"
             },
             {
               name: "Services",
-              href: "#services"
+              href: "/services"
             },
             {
               name: "Work",
-              href: "#services"
+              href: "/work"
             },
             {
               name: "Contact",
-              href: "#contact"
+              href: "/contact"
             }
           ]}
           primaryButton={{
             text: "Get in Touch",
-            href: "#contact"
+            href: "/contact"
           }}
         />
       </header>
@@ -49,19 +49,19 @@ export default function Layout() {
               links: [
                 {
                   text: "Overview",
-                  href: "#home"
+                  href: "/"
                 },
                 {
                   text: "Our Approach",
-                  href: "#stars"
+                  href: "/about"
                 },
                 {
                   text: "Capabilities",
-                  href: "#services"
+                  href: "/services"
                 },
                 {
                   text: "About Us",
-                  href: "#model"
+                  href: "/about"
                 }
               ]
             },
@@ -70,15 +70,15 @@ export default function Layout() {
               links: [
                 {
                   text: "Data & Metrics",
-                  href: "#galaxy"
+                  href: "/#galaxy"
                 },
                 {
                   text: "Client Stories",
-                  href: "#testimonial"
+                  href: "/work"
                 },
                 {
                   text: "Start a Brief",
-                  href: "#contact"
+                  href: "/contact"
                 }
               ]
             },
@@ -87,7 +87,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Get in Touch",
-                  href: "#contact"
+                  href: "/contact"
                 },
                 {
                   text: "Twitter",

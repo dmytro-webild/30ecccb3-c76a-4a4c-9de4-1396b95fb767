@@ -88,7 +88,7 @@ export default function HeroDrift({
         <div className="kit-card relative aspect-[16/9] md:aspect-[21/9] max-h-[60vh] w-full overflow-hidden rounded-[var(--radius-card)] p-2">
           <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)*0.8)]">
             <Media
-              src="video://cinematic agency studio reel property business brand production"
+              src="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
               alt="Mad Parrot Studio Reel"
               className="h-full w-full object-cover object-center"
             />

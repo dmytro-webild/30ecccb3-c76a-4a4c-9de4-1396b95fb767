@@ -1,13 +1,12 @@
 "use client";
 
 import { useId } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import IndentTitle from "@/components/kit/IndentTitle";
-import BlurReveal from "@/components/kit/BlurReveal";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
+import MakroTitle from "@/components/kit/MakroTitle";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { MadParrotIcon, MadParrotLogo } from "@/components/kit/MadParrotSvg";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -21,11 +20,11 @@ type ContactInlineFieldProps = {
   successText?: string;
   sendingText?: string;
   sendErrorText?: string;
-  imageSrc?: string;
-  imageAlt?: string;
   ariaLabel?: string;
   className?: string;
 };
+
+const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 1, delay });
 
 export default function ContactInlineField({
   title = "LET'S CREATE",
@@ -37,101 +36,134 @@ export default function ContactInlineField({
   successText = "Thank you! Our creative team will be in touch shortly.",
   sendingText = "Sending brief...",
   sendErrorText = "Unable to send brief. Please try again.",
-  imageSrc = "https://img.b2bpic.net/free-photo/chroma-key-pc-display-brick-wall-loft-room_482257-118699.jpg",
-  imageAlt = "Chroma key PC display in brick wall loft room",
   ariaLabel,
   className = "",
 }: ContactInlineFieldProps) {
+  const uid = useId();
   const reduce = useReducedMotion();
-  const baseId = useId();
   const form = useSiteForm();
 
   return (
-    <section id="contact" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-y-10", imageSrc && "lg:grid-cols-12 lg:gap-x-[var(--gap)]")}>
-        <div className={cn("flex flex-col gap-[clamp(1.5rem,3vw,3rem)]", imageSrc && "lg:col-span-5")}>
-          <div className="flex flex-col gap-2">
-            {subtitle && (
-              <p className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
-                [ 07 / {subtitle} ]
-              </p>
-            )}
-            <IndentTitle text={title} className="text-[length:var(--text-h1)] uppercase font-normal leading-[1] tracking-[-0.025em]" />
+    <section id="contact" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[clamp(2rem,4vw,4rem)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-12">
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:justify-between">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+              <MadParrotIcon className="size-4 shrink-0 text-foreground" />
+              <span>[ 07 / {subtitle} ]</span>
+            </div>
+            <MakroTitle text={title} className="text-[length:var(--text-h1)] leading-[1.05] uppercase tracking-[-0.03em] font-light max-w-[12ch]" />
             {description && (
-              <p className="mt-2 text-balance text-[length:var(--text-body)] leading-relaxed text-muted-foreground">
+              <p className="max-w-[28rem] text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
                 {description}
               </p>
             )}
           </div>
 
-          <motion.div
-            aria-hidden="true"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="h-px origin-left bg-border"
-          />
+          <div className="hidden lg:flex flex-col gap-3 pt-6 border-t border-border">
+            <MadParrotLogo className="h-6 w-auto text-foreground opacity-80" />
+            <p className="text-[length:var(--text-small)] text-muted-foreground uppercase tracking-[0.12em]">
+              MAD PARROT CREATIVE STUDIO & FILM PR
+            </p>
+          </div>
+        </div>
 
-          <BlurReveal as="form" onSubmit={form.onSubmit} className="flex flex-1 flex-col gap-3">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={spring(0.1)}
+          className="flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-deep p-2 text-deep-foreground lg:col-span-7 shadow-sm"
+        >
+          <div className="px-[clamp(1rem,3vw,2.25rem)] pb-[clamp(0.75rem,2vw,1.25rem)] pt-[clamp(1.25rem,2.6vw,2.25rem)]">
+            <h3 className="text-[length:var(--text-h3)] font-light leading-[1.2] uppercase tracking-[-0.02em]">
+              START A PROJECT BRIEF
+            </h3>
+          </div>
+
+          <form onSubmit={form.onSubmit} className="flex flex-1 flex-col gap-[clamp(1.5rem,2.6vw,2.25rem)] rounded-[calc(var(--radius-card)-0.5rem)] bg-card px-[clamp(1rem,3vw,2.25rem)] py-[clamp(1.5rem,3vw,2.5rem)] text-card-foreground">
             {form.honeypot}
-            
-            <div className="kit-card flex flex-col gap-1.5 px-4 py-3.5 transition-[border-color] duration-300 focus-within:border-[color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-              <label htmlFor={`${baseId}-name`} className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
-                NAME
+            <div className="grid grid-cols-1 gap-[clamp(1.5rem,2.6vw,2.25rem)] sm:grid-cols-2">
+              <div className="flex min-w-0 flex-col gap-2">
+                <label htmlFor={`${uid}-name`} className="text-[length:var(--text-small)] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  FULL NAME *
+                </label>
+                <input
+                  id={`${uid}-name`}
+                  name="name"
+                  required
+                  autoComplete="name"
+                  placeholder={namePlaceholder}
+                  disabled={form.sent}
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                />
+              </div>
+              <div className="flex min-w-0 flex-col gap-2">
+                <label htmlFor={`${uid}-email`} className="text-[length:var(--text-small)] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  EMAIL ADDRESS *
+                </label>
+                <input
+                  id={`${uid}-email`}
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder={emailPlaceholder}
+                  disabled={form.sent}
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
+                />
+              </div>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-2">
+              <label htmlFor={`${uid}-company`} className="text-[length:var(--text-small)] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                STUDIO / COMPANY
               </label>
               <input
-                id={`${baseId}-name`}
-                name="name"
-                type="text"
-                required
-                placeholder={namePlaceholder}
-                className="w-full border-0 bg-transparent p-0 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/60"
+                id={`${uid}-company`}
+                name="company"
+                autoComplete="organization"
+                placeholder="Company or Studio Name"
+                disabled={form.sent}
+                className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
               />
             </div>
 
-            <div className="kit-card flex flex-col gap-1.5 px-4 py-3.5 transition-[border-color] duration-300 focus-within:border-[color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-              <label htmlFor={`${baseId}-email`} className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
-                EMAIL
-              </label>
-              <input
-                id={`${baseId}-email`}
-                name="email"
-                type="email"
-                required
-                placeholder={emailPlaceholder}
-                className="w-full border-0 bg-transparent p-0 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/60"
-              />
-            </div>
-
-            <div className="kit-card flex flex-col gap-1.5 px-4 py-3.5 transition-[border-color] duration-300 focus-within:border-[color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-              <label htmlFor={`${baseId}-message`} className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
-                PROJECT DETAILS
+            <div className="flex min-w-0 flex-col gap-2">
+              <label htmlFor={`${uid}-message`} className="text-[length:var(--text-small)] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                PROJECT DETAILS *
               </label>
               <textarea
-                id={`${baseId}-message`}
+                id={`${uid}-message`}
                 name="message"
                 required
                 rows={4}
-                placeholder="Tell us about your project vision, timeline, and goals..."
-                className="w-full resize-none border-0 bg-transparent p-0 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/60"
+                placeholder="Tell us about your brand vision, film rollout, or creative production needs..."
+                disabled={form.sent}
+                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-foreground disabled:opacity-60"
               />
             </div>
 
-            <div className="mt-2 flex flex-col items-start gap-4 pt-2">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary min-h-[2.75rem] w-full lg:w-auto px-6 uppercase text-[length:var(--text-small)] font-medium disabled:cursor-default">
+            <div className="mt-auto flex flex-col gap-3 pt-2">
+              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary btn-lg w-full disabled:cursor-default disabled:opacity-60">
                 {form.sending ? sendingText : form.failed ? sendErrorText : buttonText}
               </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] font-medium text-amber-400">{successText}</p>}
+              <AnimatePresence>
+                {form.sent && (
+                  <motion.p
+                    role="status"
+                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={spring()}
+                    className="text-center text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
+                  >
+                    {successText}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
-          </BlurReveal>
-        </div>
-
-        {imageSrc && (
-          <div className="min-h-[18rem] lg:col-span-6 lg:col-start-7 lg:min-h-0">
-            <ImageScrollParallax imageSrc={imageSrc} imageAlt={imageAlt} strength={0.12} className="aspect-[4/3] h-full rounded-[var(--radius-image)] shadow-sm lg:aspect-auto" />
-          </div>
-        )}
+          </form>
+        </motion.div>
       </div>
     </section>
   );

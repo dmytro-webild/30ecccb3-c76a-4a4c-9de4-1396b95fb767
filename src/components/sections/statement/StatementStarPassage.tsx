@@ -1,9 +1,10 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import MakroTitle from "@/components/kit/MakroTitle";
+import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import TextColorFillOnScroll from "@/components/animation/TextColorFillOnScroll";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -25,6 +26,8 @@ const partners = [
   "AURORA PRODUCTIONS",
 ];
 
+const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
+
 export default function StatementStarPassage({
   label = "OUR APPROACH",
   title = "GROUNDED IN INTENTIONAL STORYTELLING",
@@ -35,48 +38,48 @@ export default function StatementStarPassage({
   const reduce = useReducedMotion();
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <div className="kit-card flex flex-col gap-10 rounded-[var(--radius-card)] p-[clamp(1.5rem,4vw,3.5rem)] shadow-sm">
-          <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={spring}
+          className="flex flex-col gap-10 rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.5rem,4vw,3.5rem)] text-card-foreground shadow-sm"
+        >
+          <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-8">
             {label && (
-              <p className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground lg:col-span-3 lg:pt-[0.55em]">
-                [ 02 / {label} ]
-              </p>
+              <div className="flex items-center gap-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground lg:col-span-4 lg:pt-2">
+                <MadParrotIcon className="size-4 text-foreground shrink-0" />
+                <span>[ 02 / {label} ]</span>
+              </div>
             )}
-            <div className="flex flex-col gap-6 lg:col-span-9 lg:col-start-4">
-              <TextColorFillOnScroll
+            <div className="flex flex-col gap-6 lg:col-span-8">
+              <MakroTitle
                 tag="h2"
                 text={title}
-                dimmed={reduce ? 1 : 0.25}
-                className="text-balance text-[length:var(--text-h1)] font-normal leading-[1] uppercase tracking-[-0.025em] text-foreground"
+                className="text-balance text-[length:var(--text-h1)] leading-[1.1] uppercase tracking-[-0.03em] text-foreground font-light"
               />
               {description && (
-                <p className="max-w-[42rem] text-balance text-[length:var(--text-body-lg)] leading-relaxed text-muted-foreground">
+                <p className="max-w-[42rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
                   {description}
                 </p>
               )}
               <div className="pt-2">
-                <a href="#contact" className="btn-arrow">
-                  <span>START A BRIEF</span>
-                  <div aria-hidden="true" className="btn-arrow-dot">
-                    <svg viewBox="0 0 14 14" className="size-3.5">
-                      <path d="M1 13L13 1M13 1H3M13 1V11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
+                <a href="#contact" className="btn-primary btn-lg inline-flex">
+                  START A BRIEF
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="h-px w-full bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)]" />
+          <div className="h-px w-full bg-border" />
 
-          {/* Client / Partner List */}
           <div className="flex flex-col gap-4">
-            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.15em] text-muted-foreground">
               [ TRUSTED BY CREATIVE LEADERS & STUDIOS ]
             </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[length:var(--text-small)] font-medium uppercase tracking-widest text-foreground/80">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[length:var(--text-small)] font-medium uppercase tracking-[0.15em] text-foreground/80">
               {partners.map((partner, i) => (
                 <span key={`${partner}-${i}`} className="transition-colors hover:text-foreground">
                   {partner}
@@ -84,7 +87,7 @@ export default function StatementStarPassage({
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -33,7 +33,6 @@ const defaultColumns: FooterColumn[] = [
     title: "Results",
     links: [
       { text: "Data & Metrics", href: "/#galaxy" },
-      { text: "Global Network", href: "/#globe" },
       { text: "Work & Results", href: "/work" },
       { text: "Start a Brief", href: "/contact" },
     ],
@@ -61,17 +60,20 @@ export default function FooterDrift({
 
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative pb-[var(--gutter)] pt-[clamp(2rem,4vw,3rem)] text-foreground overflow-x-clip", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-8 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:p-8">
-        <div className="col-span-2 grid content-start gap-[1.125rem] lg:col-span-1">
+      <div className="kit-glass mx-auto grid w-[var(--container)] grid-cols-2 gap-8 p-[1.375rem] lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+        <div className="col-span-2 grid content-start gap-4 lg:col-span-1">
           <a href="/" className="flex items-center gap-2.5">
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} className="h-5 w-auto object-contain" />
+              <img src={logoSrc} alt={brand} className="h-6 w-auto object-contain" />
             ) : (
-              <MadParrotLogo className="h-5 w-auto text-foreground" />
+              <div className="flex items-center gap-2.5">
+                <MadParrotLogo className="h-6 w-auto text-foreground fill-current" />
+                <span className="font-mono text-[length:var(--text-body)] font-semibold uppercase tracking-wider">{brand}</span>
+              </div>
             )}
           </a>
           {note && (
-            <p className="max-w-[18.75rem] text-balance font-mono text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-muted-foreground">
+            <p className="max-w-[18.75rem] text-balance font-mono text-[length:var(--text-label)] uppercase leading-[1.4] tracking-[0.02em] text-muted-foreground">
               {note}
             </p>
           )}
@@ -79,13 +81,13 @@ export default function FooterDrift({
 
         {columnList.map((col) => (
           <div key={col.title}>
-            <h3 className="mb-[1.125rem] font-mono text-[length:var(--text-label)] uppercase tracking-[0.04em] text-foreground">
+            <h3 className="mb-4 font-mono text-[length:var(--text-label)] uppercase tracking-[0.04em] text-accent font-semibold">
               {col.title}
             </h3>
             <ul className="grid gap-2.5 font-mono text-[length:var(--text-small)] text-muted-foreground">
               {col.links.map((link) => (
                 <li key={link.text}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-foreground">
+                  <a href={link.href} className="btn-link transition-colors duration-300 hover:text-foreground">
                     {link.text}
                   </a>
                 </li>
@@ -95,7 +97,7 @@ export default function FooterDrift({
         ))}
 
         {copyright && (
-          <p className="col-span-2 border-t border-border pt-6 font-mono text-[length:var(--text-label)] text-muted-foreground lg:col-span-4">
+          <p className="col-span-2 border-t border-border pt-6 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground lg:col-span-4">
             {copyright}
           </p>
         )}

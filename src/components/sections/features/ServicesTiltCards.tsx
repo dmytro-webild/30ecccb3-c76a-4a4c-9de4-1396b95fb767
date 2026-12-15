@@ -3,8 +3,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
-import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
-import Media from "@/components/kit/Media";
+import SpinningPhotoRing, { type RingItem } from "@/components/animation/SpinningPhotoRing";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -30,74 +29,98 @@ export type ServicesTiltCardsProps = {
 };
 
 export default function ServicesTiltCards({
-  tag = "SERVICES",
-  title = "MAD PARROT CAPABILITIES",
-  description = "Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses.",
+  tag = "CAPABILITIES",
+  title = "TURNING PHOTO RING CAPABILITIES",
+  description = "Drag or scroll to rotate through our portfolio of cinema-grade visuals, brand architecture, and campaign rollouts.",
   items = [],
-  linkText = "VIEW MORE",
+  linkText = "START A BRIEF",
   ariaLabel,
   className,
 }: ServicesTiltCardsProps) {
-  const serviceList = items;
-  const withImages = serviceList.some((item) => item.imageSrc);
+  const serviceList = items.length > 0 ? items : [
+    {
+      title: "BRANDING & VISUAL IDENTITY",
+      description: "Comprehensive brand positioning, visual architecture, custom typography systems, and high-impact identity design.",
+      imageSrc: "https://img.b2bpic.net/free-photo/high-angle-measuring-tools-desk_23-2150440915.jpg",
+      href: "#contact"
+    },
+    {
+      title: "PUBLICITY & FILM PR",
+      description: "Strategic press launches, red-carpet media PR, film campaign rollouts, and influencer media relations.",
+      imageSrc: "https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15950.jpg?_wi=2",
+      href: "#contact"
+    },
+    {
+      title: "COMMERCIAL & BRAND FILMS",
+      description: "Cinematic commercial films and brand stories crafted with cinema-grade production, precision editing, and intent.",
+      imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-bowl-food-movie-team_23-2149066392.jpg",
+      href: "#contact"
+    },
+    {
+      title: "CREATIVE & SHORT-FORM",
+      description: "From concept to final frame, we craft creative short-form contents, social activations, and digital experiences.",
+      imageSrc: "https://img.b2bpic.net/free-photo/freelancer-asian-woman-video-creator-works-movie-project_482257-124393.jpg",
+      href: "#contact"
+    }
+  ];
+
+  const ringItems: RingItem[] = serviceList.map((item, idx) => ({
+    title: item.title,
+    category: `CAPABILITY ${pad(idx + 1)}`,
+    imageSrc: item.imageSrc || "https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355",
+  }));
 
   return (
     <section id="services" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground overflow-x-clip", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
         {/* Main Glass Header Panel */}
-        <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
+        <div className="kit-glass flex flex-col gap-4 p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
           {tag && (
-            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+            <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light leading-[1.1] uppercase" />
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[22ch] text-balance text-[length:var(--text-h1)] font-light leading-[1.05] uppercase tracking-tight" />
           {description && (
-            <BlurReveal as="p" delay={0.15} className="max-w-[32rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
+            <BlurReveal as="p" delay={0.15} className="max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
               {description}
             </BlurReveal>
           )}
         </div>
 
-        {/* Tilt Cards Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* 3D Turning Photo Ring Carousel */}
+        <div className="kit-glass relative overflow-hidden">
+          <SpinningPhotoRing items={ringItems} />
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none font-mono text-[11px] uppercase tracking-widest text-muted-foreground bg-background/80 px-4 py-1.5 border border-border rounded-full backdrop-blur-md">
+            ↔ Drag horizontally or scroll to rotate ring
+          </div>
+        </div>
+
+        {/* Capability Overview Cards Grid */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {serviceList.map((item, index) => (
-            <DepthTiltCard key={`${item.title}-${index}`} maxTilt={6} className="h-full">
-              <BlurReveal
-                as="article"
-                delay={(index % 3) * 0.1}
-                className="kit-card flex h-full flex-col gap-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8"
-              >
-                <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
-
-                {withImages && (
-                  <div className="relative isolate aspect-[4/3] w-full overflow-hidden border border-border bg-card">
-                    {item.imageSrc && (
-                      <Media
-                        src={item.imageSrc}
-                        alt={item.imageAlt ?? item.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 size-full object-cover"
-                      />
-                    )}
-                  </div>
+            <BlurReveal
+              key={`${item.title}-${index}`}
+              as="article"
+              delay={(index % 4) * 0.08}
+              className="kit-card flex flex-col justify-between gap-6 p-[1.375rem]"
+            >
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-[length:var(--text-small)] text-accent font-semibold">
+                  {`[ ${pad(index + 1)} ]`}
+                </span>
+                <h3 className="text-balance text-[length:var(--text-h3)] font-light uppercase leading-[1.1]">{item.title}</h3>
+                {item.description && (
+                  <p className="text-balance text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{item.description}</p>
                 )}
+              </div>
 
-                <div className="mt-auto flex flex-col gap-3">
-                  <h3 className="text-balance text-[length:var(--text-h3)] font-light uppercase [overflow-wrap:anywhere]">{item.title}</h3>
-                  {item.description && (
-                    <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
-                  )}
-                </div>
-
-                {item.href && (
-                  <a href={item.href} className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)] font-mono uppercase">
-                    {item.linkText ?? linkText}
-                  </a>
-                )}
-              </BlurReveal>
-            </DepthTiltCard>
+              {item.href && (
+                <a href={item.href} className="btn-link pt-2 text-[length:var(--text-label)] font-mono uppercase text-accent hover:text-accent/80">
+                  {linkText} →
+                </a>
+              )}
+            </BlurReveal>
           ))}
         </div>
       </div>

@@ -1,4 +1,6 @@
 import FacetGlowBackdrop from "@/components/kit/FacetGlowBackdrop";
+import ModelStage from "@/components/kit/ModelStage";
+import MadParrotLogo from "@/components/models/MadParrotLogo";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
@@ -11,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <FacetGlowBackdrop />
+      <ModelStage model={<MadParrotLogo />} />
 
       <NameWipeLoader />
 
@@ -74,7 +77,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model">
+      <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model" data-model='[{"x":0.32,"y":0,"ry":-15,"scale":1}]'>
         <AboutParticleShape
           tag="ABOUT MAD PARROT"
           title="BUILT ON PASSION FOR VISUAL STORYTELLING"

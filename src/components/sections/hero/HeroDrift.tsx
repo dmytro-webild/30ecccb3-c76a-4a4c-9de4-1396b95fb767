@@ -139,7 +139,7 @@ export default function HeroDrift({
             className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-image)] bg-neutral-900"
           >
             <MotionMedia
-              src="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
+              src="https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355"
               alt="Mad Parrot Studio Reel"
               loading="eager"
               decoding="async"

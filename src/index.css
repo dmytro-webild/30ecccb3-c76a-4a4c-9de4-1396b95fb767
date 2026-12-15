@@ -275,7 +275,7 @@
   .kit-glass {
     background: color-mix(in srgb, var(--glass) 58%, transparent);
     color: var(--foreground);
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    border: none;
     border-radius: var(--radius-card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -284,6 +284,7 @@
   .kit-card {
     background: color-mix(in srgb, var(--card) 72%, transparent);
     color: var(--card-foreground);
+    border: none;
     border-radius: var(--radius-card);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);

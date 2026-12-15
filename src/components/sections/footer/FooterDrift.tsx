@@ -97,7 +97,7 @@ export default function FooterDrift({
         ))}
 
         {copyright && (
-          <p className="col-span-2 border-t border-border pt-6 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground lg:col-span-4">
+          <p className="col-span-2 pt-6 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground lg:col-span-4">
             {copyright}
           </p>
         )}

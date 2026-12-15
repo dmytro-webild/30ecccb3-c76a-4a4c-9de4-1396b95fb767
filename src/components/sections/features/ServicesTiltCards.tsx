@@ -3,7 +3,8 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
-import SpinningPhotoRing, { type RingItem } from "@/components/animation/SpinningPhotoRing";
+import PerspectiveTiles, { type PerspectiveTile } from "@/components/showcase/PerspectiveTiles";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -31,7 +32,7 @@ export type ServicesTiltCardsProps = {
 export default function ServicesTiltCards({
   tag = "CAPABILITIES",
   title = "MAD PARROT CAPABILITIES",
-  description = "Drag horizontally to explore our portfolio of cinema-grade visuals, brand architecture, and campaign rollouts.",
+  description = "Crafting cinema-grade visuals and strategic brand experiences designed to elevate modern businesses & individuals.",
   items = [],
   linkText = "START A BRIEF",
   ariaLabel,
@@ -64,10 +65,10 @@ export default function ServicesTiltCards({
     }
   ];
 
-  const ringItems: RingItem[] = serviceList.map((item, idx) => ({
+  const tiles: PerspectiveTile[] = serviceList.map((item) => ({
     title: item.title,
-    category: `CAPABILITY ${pad(idx + 1)}`,
     imageSrc: item.imageSrc || "https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355",
+    imageAlt: item.imageAlt || item.title,
   }));
 
   return (
@@ -80,7 +81,7 @@ export default function ServicesTiltCards({
               {tag}
             </BlurReveal>
           )}
-          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[22ch] text-balance text-[length:var(--text-h1)] font-light leading-[1.05] uppercase tracking-tight" />
+          <BlurReveal as="h2" words={title} delay={0.05} className="max-w-[22ch] text-balance text-[length:var(--text-h1)] font-light uppercase leading-[1.05] tracking-tight" />
           {description && (
             <BlurReveal as="p" delay={0.15} className="max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
               {description}
@@ -88,12 +89,9 @@ export default function ServicesTiltCards({
           )}
         </div>
 
-        {/* 3D Turning Photo Ring Carousel */}
-        <div className="kit-glass relative overflow-hidden">
-          <SpinningPhotoRing items={ringItems} />
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none font-mono text-[10px] uppercase tracking-widest text-muted-foreground bg-background/80 px-3.5 py-1 border border-border/80 backdrop-blur-md">
-            ↔ Drag to explore
-          </div>
+        {/* 3D Turning Photo Ring (Perspective Tiles) */}
+        <div className="kit-glass relative overflow-hidden p-4 lg:p-8">
+          <PerspectiveTiles items={tiles} />
         </div>
 
         {/* Capability Overview Cards Grid */}
@@ -116,9 +114,9 @@ export default function ServicesTiltCards({
               </div>
 
               {item.href && (
-                <a href={item.href} className="btn-link pt-2 text-[length:var(--text-label)] font-mono uppercase text-accent hover:text-accent/80">
-                  {linkText} →
-                </a>
+                <div className="pt-2">
+                  <ButtonArrow text={linkText} href={item.href} variant="secondary" />
+                </div>
               )}
             </BlurReveal>
           ))}

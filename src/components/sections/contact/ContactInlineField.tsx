@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -70,7 +71,7 @@ export default function ContactInlineField({
           </BlurReveal>
         )}
 
-        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[38rem] flex-col border border-border bg-card/40 backdrop-blur-md lg:flex-row">
+        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[38rem] flex-col gap-2 rounded-[var(--radius-card)] bg-card/60 p-2 backdrop-blur-md sm:flex-row">
           {form.honeypot}
           <input
             name="name"
@@ -78,7 +79,7 @@ export default function ContactInlineField({
             aria-label={namePlaceholder}
             autoComplete="name"
             required
-            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-foreground/5 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
+            className="h-11 min-w-0 shrink-0 rounded-full border-none bg-background/50 px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-background/80 focus:outline-none sm:flex-1"
           />
           <input
             name="email"
@@ -87,11 +88,15 @@ export default function ContactInlineField({
             aria-label={emailPlaceholder}
             autoComplete="email"
             required
-            className="h-[3.25rem] min-w-0 shrink-0 border-b border-border bg-transparent px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-foreground/5 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none lg:flex-1 lg:border-b-0 lg:border-r"
+            className="h-11 min-w-0 shrink-0 rounded-full border-none bg-background/50 px-4 font-mono text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-background/80 focus:outline-none sm:flex-1"
           />
-          <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3.25rem] shrink-0 font-mono uppercase">
-            <span className="btn-label">{form.sending ? sendingText : buttonText}</span>
-          </button>
+          <ButtonArrow
+            type="submit"
+            disabled={form.sent || form.sending}
+            text={form.sending ? sendingText : buttonText}
+            variant="primary"
+            className="h-11 shrink-0"
+          />
         </BlurReveal>
 
         <p role="status" className="min-h-5 text-[length:var(--text-small)] font-mono text-accent">

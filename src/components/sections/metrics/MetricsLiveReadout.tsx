@@ -59,12 +59,12 @@ function PopStatCard({ item, index, show }: { item: MetricItem; index: number; s
       ref={ref}
       style={{ transitionDelay: `${index * 120}ms` }}
       className={cn(
-        "kit-card flex flex-col justify-between gap-4 p-6 transition-all duration-700 hover:border-accent/50",
+        "kit-card flex flex-col justify-between gap-4 p-6 transition-all duration-700",
         isVisible ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-95 opacity-0"
       )}
     >
       {item.live && <p className="sr-only">{item.value}</p>}
-      <div className="flex items-baseline justify-between border-b border-border/60 pb-3">
+      <div className="flex items-baseline justify-between pb-3">
         <p
           aria-hidden={item.live ? true : undefined}
           className="font-mono text-[length:var(--text-display)] font-light leading-none tracking-tight text-foreground transition-colors group-hover:text-accent"

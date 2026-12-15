@@ -3,6 +3,7 @@
 import BlurReveal from "@/components/kit/BlurReveal";
 import Media from "@/components/kit/Media";
 import { MadParrotIcon } from "@/components/kit/MadParrotSvg";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -39,7 +40,7 @@ export default function HeroDrift({
       className={cn("relative pt-[clamp(6rem,12svh,9rem)] pb-[var(--section-space)] text-foreground overflow-x-clip", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
-        {/* Reference Styled Main Glass Panel */}
+        {/* Main Glass Panel */}
         <div className="kit-glass flex flex-col gap-6 p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
           {subtitle && (
             <BlurReveal delay={introDelay} className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent font-semibold">
@@ -65,7 +66,7 @@ export default function HeroDrift({
             </BlurReveal>
           )}
 
-          <div className="flex flex-col gap-5 border-t border-border pt-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 pt-4 lg:flex-row lg:items-end lg:justify-between">
             {tags.length > 0 && (
               <BlurReveal
                 delay={introDelay + 0.25}
@@ -82,25 +83,21 @@ export default function HeroDrift({
 
             <BlurReveal delay={introDelay + 0.35} className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary">
-                  <span className="btn-label">{secondaryButton.text}</span>
-                </a>
+                <ButtonArrow text={secondaryButton.text} href={secondaryButton.href} variant="secondary" />
               )}
               {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary">
-                  <span className="btn-label">{primaryButton.text}</span>
-                </a>
+                <ButtonArrow text={primaryButton.text} href={primaryButton.href} variant="primary" />
               )}
             </BlurReveal>
           </div>
         </div>
 
-        {/* Framed Studio Media Reel */}
+        {/* Studio Media Reel */}
         <BlurReveal
           delay={introDelay + 0.45}
           className="kit-glass relative aspect-[16/9] w-full overflow-hidden p-2 lg:p-3"
         >
-          <div className="relative size-full overflow-hidden">
+          <div className="relative size-full overflow-hidden rounded-[var(--radius-card)]">
             <Media
               src="https://images.pexels.com/photos/6153355/pexels-photo-6153355.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=6153355"
               alt="Mad Parrot Studio Reel"

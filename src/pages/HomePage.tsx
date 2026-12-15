@@ -21,7 +21,7 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
-          title="MADE TO BE SEEN"
+          title=""
           subtitle="360° CREATIVE DIRECTION & PRODUCTION"
           description="Mad Parrot is a high-impact creative agency, devoted to the craft of visual storytelling. From brand films and film PR to short-form contents, we create visuals that feel considered, composed, and authentic — cinema-grade production, shaped with precision and delivered with intent."
           primaryButton={{

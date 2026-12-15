@@ -141,7 +141,7 @@ export default function HomePage() {
             },
             {
               quote: "From social media activation to press publicity, Mad Parrot turned our launch into a trending nationwide campaign.",
-              name: "Karan Johar",
+              name: "Ali KhAN",
               role: "Managing Director, Studio X",
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
               imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."

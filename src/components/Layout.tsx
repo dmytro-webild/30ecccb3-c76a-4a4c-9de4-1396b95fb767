@@ -22,7 +22,7 @@ export default function Layout() {
               href: "/services"
             },
             {
-              name: "WORK",
+              name: "BLOG",
               href: "/work"
             },
             {

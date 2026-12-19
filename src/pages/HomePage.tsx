@@ -18,7 +18,7 @@ export default function HomePage() {
         <HeroDrift
           title=""
           subtitle="360° CREATIVE CONSULTANCY"
-          description="Mad Parrot is a high-impact creative agency, devoted to the craft of visual storytelling. From brand films and film PR to short-form contents, we create visuals that feel considered, composed, and authentic — cinema-grade production, shaped with precision and delivered with intent."
+          description="Mad Parrot is an independent cultural, creative and communications agency operating at the intersection of culture, entertainment, media, design and technology. From international PR campaigns, film & music publicity, talent relations and brand partnerships to creative direction, digital experiences and AI-powered solutions, we bring together ideas, people and technology to create work that moves beyond the ordinary. With a global perspective and an instinct for what's next, we help brands, artists and businesses telltheir stories, find their voice and connect with the world in meaningful ways."
           primaryButton={{
             text: "START A BRIEF",
             href: "#contact"

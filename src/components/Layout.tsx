@@ -23,15 +23,11 @@ export default function Layout() {
             },
             {
               name: "BLOG",
-              href: "/work"
+              href: "/blog"
             },
             {
               name: "CONTACT",
               href: "/contact"
-            },
-            {
-              name: "IMPACT",
-              href: "/#galaxy"
             }
           ]}
           primaryButton={{
@@ -77,8 +73,8 @@ export default function Layout() {
                   href: "/#galaxy"
                 },
                 {
-                  text: "Work & Results",
-                  href: "/work"
+                  text: "Articles & Updates",
+                  href: "/blog"
                 },
                 {
                   text: "Start a Brief",

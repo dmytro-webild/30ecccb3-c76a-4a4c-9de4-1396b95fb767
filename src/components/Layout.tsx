@@ -69,11 +69,11 @@ export default function Layout() {
               title: "",
               links: [
                 {
-                  text: "Data & Metrics",
+                  text: "",
                   href: "/#galaxy"
                 },
                 {
-                  text: "Articles & Updates",
+                  text: "",
                   href: "/blog"
                 },
                 {

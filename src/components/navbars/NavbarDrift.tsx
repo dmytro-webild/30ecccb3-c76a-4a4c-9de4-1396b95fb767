@@ -21,9 +21,8 @@ const defaultNav: NavItem[] = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
   { name: "SERVICES", href: "/services" },
-  { name: "WORK", href: "/work" },
+  { name: "BLOG", href: "/blog" },
   { name: "CONTACT", href: "/contact" },
-  { name: "IMPACT", href: "/#galaxy" },
 ];
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;

@@ -66,7 +66,7 @@ export default function Layout() {
               ]
             },
             {
-              title: "Results",
+              title: "",
               links: [
                 {
                   text: "Data & Metrics",
@@ -77,7 +77,7 @@ export default function Layout() {
                   href: "/blog"
                 },
                 {
-                  text: "Start a Brief",
+                  text: "",
                   href: "/contact"
                 }
               ]

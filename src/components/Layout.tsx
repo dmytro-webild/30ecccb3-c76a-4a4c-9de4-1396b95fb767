@@ -42,7 +42,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="Mad Parrot"
-          note="High-impact creative agency delivering digital transformation, bold branding, and conversion-focused interactive design."
+          note=""
           columns={[
             {
               title: "Agency",

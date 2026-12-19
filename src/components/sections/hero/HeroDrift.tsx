@@ -26,7 +26,7 @@ export default function HeroDrift({
   title = "",
   subtitle = "360° CREATIVE CONSULTANCY",
   description = "Mad Parrot is a high-impact creative agency, devoted to the craft of visual storytelling. From brand films and film PR to short-form contents, we create visuals that feel considered, composed, and authentic — cinema-grade production, shaped with precision and delivered with intent.",
-  tags = ["360° CREATIVE PRODUCTION", "PUBLICITY & FILM PR", "BRAND FILMS"],
+  tags = ["Culture & communications", "creative & rand experiences", "AI & emerging technologies"],
   primaryButton = { text: "START A BRIEF", href: "#contact" },
   secondaryButton,
   introDelay = 0.2,
@@ -51,7 +51,7 @@ export default function HeroDrift({
 
           <BlurReveal
             as="h1"
-            words={title.trim() || "MADE TO BE SEEN"}
+            words={title.trim() || "A CREATIVE AGENCY BUILT FOR WHAT'S NEXT"}
             delay={introDelay + 0.05}
             className="text-balance text-[length:var(--text-display)] font-light uppercase leading-[1.05] tracking-tight text-foreground"
           />

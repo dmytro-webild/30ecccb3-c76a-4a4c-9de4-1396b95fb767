@@ -94,7 +94,7 @@ export default function Layout() {
                   href: "https://twitter.com"
                 },
                 {
-                  text: "LinkedIn",
+                  text: "",
                   href: "https://linkedin.com"
                 }
               ]

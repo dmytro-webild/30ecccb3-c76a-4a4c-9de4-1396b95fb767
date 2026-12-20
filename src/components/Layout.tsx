@@ -83,7 +83,7 @@ export default function Layout() {
               ]
             },
             {
-              title: "Connect",
+              title: "",
               links: [
                 {
                   text: "Get in Touch",

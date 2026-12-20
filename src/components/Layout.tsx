@@ -18,7 +18,7 @@ export default function Layout() {
               href: "/about"
             },
             {
-              name: "SERVICES",
+              name: "WORK",
               href: "/services"
             },
             {
